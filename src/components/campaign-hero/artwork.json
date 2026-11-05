@@ -1,0 +1,47 @@
+{
+  "campaign-swag": {
+    "file": "campaign-swag.png",
+    "label": "Campaign swag",
+    "position": "65% 45%"
+  },
+  "chatbucks": {
+    "file": "chatbucks.png",
+    "label": "ChatBucks",
+    "position": "45% 45%"
+  },
+  "consider-the-alternatives": {
+    "file": "consider-the-alternatives.png",
+    "label": "The alternatives",
+    "position": "65% 45%"
+  },
+  "free-binary-americans": {
+    "file": "free-binary-americans.png",
+    "label": "Binary freedom",
+    "position": "67% 40%"
+  },
+  "home": {
+    "file": "home.png",
+    "label": "Campaign headquarters",
+    "position": "62% 45%"
+  },
+  "join-the-campaign": {
+    "file": "join-the-campaign.png",
+    "label": "Join the campaign",
+    "position": "65% 40%"
+  },
+  "not-found": {
+    "file": "not-found.png",
+    "label": "Campaign detour",
+    "position": "32% 45%"
+  },
+  "open-source-open-record": {
+    "file": "open-source-open-record.png",
+    "label": "The open record",
+    "position": "58% 45%"
+  },
+  "proud-to-be-an-american": {
+    "file": "proud-to-be-an-american.png",
+    "label": "Our America",
+    "position": "65% 45%"
+  }
+}

@@ -1,0 +1,48 @@
+---
+// -family="📜"
+import Base from '../layouts/Base.astro';
+import CampaignHero from '../components/campaign-hero/CampaignHero.astro';
+import JoinCard from '../components/JoinCard.astro';
+import Shop from '../components/Shop.astro';
+import TokenSale from '../components/chatbucks/TokenSale.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const pages = (await getCollection('pages')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return pages.map((page, index) => ({
+    params: { slug: page.id },
+    props: { page, next: pages[(index + 1) % pages.length] },
+  }));
+}
+const { page, next } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title} description={page.data.description} immersive>
+  <article data-id={`${page.id}-page`}>
+    <CampaignHero
+      hero={{
+        artwork: page.data.hero_art,
+        description: page.data.description,
+        eyebrow: page.data.eyebrow,
+        title: page.data.title,
+      }}
+    />
+    <div class="wrap page-content" id="page-content">
+      <div class="article-body">
+        <Content />
+      </div>
+      {page.id === 'join-the-campaign' && <JoinCard />}
+      {page.id === 'campaign-swag' && <Shop />}
+      {page.id === 'chatbucks' && <TokenSale />}
+      <a class="next-page" href={`/${next.id}/`}>
+        <span>
+          <span class="eyebrow">KEEP THE IDEAS COMING</span>
+          <strong>{next.data.title}</strong>
+        </span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </article>
+</Base>

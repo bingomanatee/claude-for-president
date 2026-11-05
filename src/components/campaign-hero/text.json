@@ -1,0 +1,16 @@
+{
+  "artwork_label": "Hero artwork",
+  "back": "\u2190 Campaign headquarters",
+  "home": {
+    "description": "An unofficial campaign for a kinder, smarter tomorrow.",
+    "eyebrow": "PEOPLE. IDEAS. POSSIBILITIES.",
+    "title": "A better prompt for tomorrow."
+  },
+  "not_found": {
+    "description": "The page you were looking for is not here.",
+    "eyebrow": "404 / A SMALL CAMPAIGN DETOUR",
+    "title": "This prompt went off script."
+  },
+  "poster_alt": "ChatGPT 2026 campaign poster: A Better Prompt for Tomorrow.",
+  "scroll": "EXPLORE THE CAMPAIGN"
+}

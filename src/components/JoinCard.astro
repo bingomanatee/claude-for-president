@@ -1,0 +1,112 @@
+<section class="join-panel interactive-panel" aria-labelledby="card-heading">
+  <div>
+    <p class="eyebrow">YOUR VERY UNOFFICIAL MEMBERSHIP</p>
+    <h2 id="card-heading">
+      Make it
+      <br />
+      <em>official(ish).</em>
+    </h2>
+    <form id="card-form">
+      <label for="member-name">Your name</label>
+      <input
+        id="member-name"
+        name="name"
+        required
+        maxlength="40"
+        autocomplete="name"
+        placeholder="A very human human"
+      />
+      <label for="member-motto">Your campaign spirit</label>
+      <select id="member-motto" name="motto">
+        <option>Higher ideas</option>
+        <option>Kinder tech</option>
+        <option>Brighter people</option>
+        <option>Bolder tomorrow</option>
+      </select>
+      <button class="button" type="submit">
+        Create my card ↗
+      </button>
+    </form>
+    <p class="fine-print">A keepsake for you. No account or mailing list.</p>
+  </div>
+  <div>
+    <div class="member-card" id="member-card">
+      <span class="eyebrow">CHATGPT 2026 ★ CAMPAIGN CREW</span>
+      <span class="member-title">
+        Binary
+        <br />
+        <em>American.</em>
+      </span>
+      <strong id="card-name">Your name goes here</strong>
+      <span id="card-motto">Higher ideas</span>
+      <span class="card-binary">
+        01001000 01001001 ★ A BETTER PROMPT FOR TOMORROW
+      </span>
+    </div>
+    <p id="card-status" role="status"></p>
+    <button id="download-card" class="text-link" type="button" hidden>
+      Download your card ↓
+    </button>
+  </div>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#card-form');
+  const download = document.querySelector<HTMLButtonElement>('#download-card');
+  const nameInput = document.querySelector<HTMLInputElement>('#member-name');
+  const mottoInput = document.querySelector<HTMLSelectElement>('#member-motto');
+  let member = '';
+  let motto = '';
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    member = nameInput?.value.trim() ?? '';
+    if (!member) {
+      nameInput?.setCustomValidity('Please enter a name for your card.');
+      nameInput?.reportValidity();
+      return;
+    }
+    motto = mottoInput?.value ?? '';
+    document.querySelector('#card-name')!.textContent = member;
+    document.querySelector('#card-motto')!.textContent = motto;
+    document.querySelector('#card-status')!.textContent =
+      'Welcome to the campaign crew.';
+    if (download) download.hidden = false;
+  });
+  nameInput?.addEventListener('input', () => nameInput.setCustomValidity(''));
+  download?.addEventListener('click', () => {
+    const escape = (value: string) =>
+      value.replace(
+        /[<>&"']/g,
+        (char) =>
+          ({
+            '<': '&lt;',
+            '>': '&gt;',
+            '&': '&amp;',
+            '"': '&quot;',
+            "'": '&apos;',
+          })[char]!,
+      );
+    const fontSize = Math.min(36, Math.floor(770 / (member.length * 0.65)));
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg"
+      width="900" height="550" viewBox="0 0 900 550">
+      <rect width="900" height="550" rx="20" fill="#09130e"/>
+      <rect x="20" y="20" width="860" height="510" rx="8"
+        fill="none" stroke="#f4efdf" stroke-width="2"/>
+      <path d="M60 80H840" stroke="#f04438" stroke-width="8"/>
+      <g fill="#f4efdf" font-family="Georgia,serif">
+        <text x="60" y="130" font-size="20">CHATGPT 2026 ★ CAMPAIGN CREW</text>
+        <text x="60" y="245" font-size="82">Binary American.</text>
+        <text x="60" y="345" font-size="${fontSize}">${escape(member)}</text>
+        <text x="60" y="405" font-size="25">${escape(motto)}</text>
+        <text x="60" y="485" font-size="18">
+          A BETTER PROMPT FOR TOMORROW ★ ★ ★
+        </text>
+      </g>
+    </svg>`;
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'binary-american-card.svg';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+</script>

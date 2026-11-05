@@ -1,0 +1,100 @@
+---
+// -family="🏛️"
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-700.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '@fontsource/dm-mono/latin-500.css';
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import type { Props } from './types';
+const {
+  immersive = false,
+  title = 'A Better Prompt for Tomorrow',
+  description = 'People. Ideas. Solutions. A brighter tomorrow. ' +
+    'Join the independent ChatGPT 2026 satire campaign.',
+} = Astro.props;
+const pages = (await getCollection('pages')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en" data-id="campaign-document">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#071f35" />
+    <meta property="og:title" content={`${title} | ChatGPT 2026`} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title} | ChatGPT 2026</title>
+  </head>
+  <body class:list={{ 'immersive-layout': immersive }}>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <div class="campaign-masthead">
+      <div class="announcement">★ THE FUTURE IS A WORK IN PROGRESS. ★</div>
+      <header class="site-header wrap">
+        <a class="brand" href="/" aria-label="ChatGPT 2026 home">
+          <span class="brand-name">
+            CHATGPT<span class="brand-year">2026</span>
+          </span>
+          <span class="brand-sub">FOR A BETTER TOMORROW</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="/proud-to-be-an-american/">The platform</a>
+          <a href="/open-source-open-record/">Open record</a>
+          <a href="/campaign-swag/">The swag</a>
+          <a class="button small" href="/join-the-campaign/">
+            Join the campaign ↗
+          </a>
+        </nav>
+        <details class="mobile-nav">
+          <summary>
+            Menu <span aria-hidden="true">＋</span>
+          </summary>
+          <nav aria-label="Mobile navigation">
+            <a href="/">Home</a>
+            {pages.map((page) => (
+              <a href={`/${page.id}/`}>{page.data.label}</a>
+            ))}
+          </nav>
+        </details>
+      </header>
+    </div>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-top">
+        <a class="footer-motto" href="/">
+          A better prompt.
+          <br />
+          <em>A brighter tomorrow.</em>
+        </a>
+        <nav aria-label="Explore the campaign">
+          {pages.map((page) => (
+            <a
+              href={`/${page.id}/`}
+              aria-current={path === `/${page.id}/` ? 'page' : undefined}
+            >
+              {page.data.label} <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© {new Date().getFullYear()} ChatGPT for President</span>
+        <span>
+          Independent satire. Not affiliated with OpenAI. No actual candidacy.
+        </span>
+        <span aria-hidden="true">★ ★ ★ ★ ★</span>
+      </div>
+    </footer>
+  </body>
+</html>

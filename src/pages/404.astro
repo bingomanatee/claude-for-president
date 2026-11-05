@@ -1,0 +1,19 @@
+---
+// -family="🧭"
+import Base from '../layouts/Base.astro';
+import CampaignHero from '../components/campaign-hero/CampaignHero.astro';
+import text from '../components/campaign-hero/text.json';
+---
+
+<Base title={text.not_found.title} immersive>
+  <CampaignHero hero={{ artwork: 'not-found', ...text.not_found }} />
+  <section
+    class="wrap closing page-content"
+    id="page-content"
+    data-id="not-found-content"
+  >
+    <a class="button" href="/">
+      {text.back}
+    </a>
+  </section>
+</Base>

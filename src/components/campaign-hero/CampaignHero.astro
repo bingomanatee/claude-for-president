@@ -1,0 +1,70 @@
+---
+// -family="🌄"
+import { getImage } from 'astro:assets';
+import artwork from './artwork.json';
+import text from './text.json';
+import type { ArtworkModules, Props } from './types';
+import './hero.css';
+
+const { hero, home = false } = Astro.props;
+const images = import.meta.glob<ArtworkModules[string]>(
+  '/src/assets/heroes/*.png',
+  { eager: true, import: 'default' },
+);
+const art = artwork[hero.artwork];
+const image = images[`/src/assets/heroes/${art.file}`];
+if (!image) throw new Error(`Missing campaign artwork: ${art.file}`);
+const [small, medium, large] = await Promise.all(
+  [960, 1440, 1920].map((width) =>
+    getImage({
+      format: 'webp',
+      quality: 82,
+      src: image,
+      width,
+    }),
+  ),
+);
+const art_style = [
+  `--art-position: ${art.position}`,
+  `--hero-small: url('${small.src}')`,
+  `--hero-medium: url('${medium.src}')`,
+  `--hero-large: url('${large.src}')`,
+].join(';');
+---
+
+<section
+  class:list={['campaign-hero', { 'campaign-hero-home': home }]}
+  data-id={`${hero.artwork}-hero`}
+  style={art_style}
+>
+  <div class="campaign-hero-art" aria-hidden="true"></div>
+  <div class="campaign-hero-shade" aria-hidden="true"></div>
+  <div class="wrap campaign-hero-layout">
+    <div class="campaign-hero-copy">
+      {!home && (
+        <a class="back-link" href="/">
+          {text.back}
+        </a>
+      )}
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <slot name="title">
+        <h1>{hero.title}</h1>
+      </slot>
+      <p class="campaign-hero-intro">{hero.description}</p>
+      <slot name="actions" />
+    </div>
+    {home && (
+      <img
+        alt={text.poster_alt}
+        class="campaign-hero-poster"
+        decoding="async"
+        height="1536"
+        src="/images/campaign-poster.png"
+        width="1024"
+      />
+    )}
+  </div>
+  <a class="campaign-hero-scroll" href="#page-content">
+    <span aria-hidden="true">↓</span> {text.scroll}
+  </a>
+</section>

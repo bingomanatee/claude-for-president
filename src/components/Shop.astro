@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+const products = (await getCollection('products')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<section class="product-grid" aria-label="Campaign merchandise">
+  {products.map(({ data: product }) => (
+    <article class="product">
+      <div class={`product-art ${product.artwork}`}>
+        {product.artwork === 'poster' && (
+          <img
+            src="/images/campaign-poster.png"
+            width="1024"
+            height="1536"
+            alt="ChatGPT 2026 campaign poster"
+            loading="lazy"
+          />
+        )}
+        {product.artwork === 'shirt' && (
+          <svg
+            viewBox="0 0 300 300"
+            role="img"
+            aria-label="Navy campaign T-shirt concept"
+          >
+            <path
+              d="m94 45-60 40 30 55 30-17v132h112
+                V123l30 17 30-55-60-40-26 15h-60z"
+              fill="#071f35"
+              stroke="#244257"
+              stroke-width="3"
+            />
+            <text
+              x="150"
+              y="126"
+              text-anchor="middle"
+              fill="#f5eddd"
+              font-family="Arial"
+              font-weight="900"
+              font-size="20"
+            >
+              CHATGPT
+            </text>
+            <text
+              x="150"
+              y="158"
+              text-anchor="middle"
+              fill="#ef443c"
+              font-family="Arial"
+              font-weight="900"
+              font-size="32"
+            >
+              2026
+            </text>
+            <text
+              x="150"
+              y="181"
+              text-anchor="middle"
+              fill="#f5eddd"
+              font-size="15"
+            >
+              ★ ★ ★
+            </text>
+          </svg>
+        )}
+        {product.artwork === 'sticker' && (
+          <div class="sticker-art">
+            <span>
+              BETTER
+              <br />
+              PROMPTS.
+              <br />
+              <em>
+                BRIGHTER
+                <br />
+                TOMORROWS.
+              </em>
+            </span>
+            <small>★ CHATGPT 2026 ★</small>
+          </div>
+        )}
+      </div>
+      <div class="product-name">
+        <h2>{product.name}</h2>
+        <span>{product.price}</span>
+      </div>
+      <p>{product.description}</p>
+      {product.checkout ? (
+        <a
+          class="button"
+          href={product.checkout}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buy with Stripe ↗
+        </a>
+      ) : (
+        <span class="coming-soon">Coming soon</span>
+      )}
+    </article>
+  ))}
+</section>
