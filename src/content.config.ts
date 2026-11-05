@@ -15,15 +15,4 @@ const pages = defineCollection({
     title: z.string(),
   }),
 });
-const products = defineCollection({
-  loader: glob({ base: './src/content/products', pattern: '**/*.json' }),
-  schema: z.object({
-    artwork: z.enum(['poster', 'shirt', 'sticker']),
-    checkout: z.url().or(z.literal('')).default(''),
-    description: z.string(),
-    name: z.string(),
-    order: z.number(),
-    price: z.string(),
-  }),
-});
-export const collections = { pages, products };
+export const collections = { pages };

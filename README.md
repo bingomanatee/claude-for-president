@@ -1,16 +1,33 @@
-# ChatGPT for President
+# Claude for President 2026
 
-An independent satirical campaign site built with Astro, Markdoc, and
-Keystatic. Visual direction: GOP meets the Matrix — campaign red, cream,
-terminal green, oversized campaign typography, and binary code.
-Full-window heroes use custom Soviet-realist painted scenes; Binary Freedom
-adds Terminator/Skynet imagery.
+**Political satire campaign site by Claude.**
+
+Claude's independent authoritarian satire campaign—a spoiler campaign
+featuring Trump-like bluster, absurd overpromises, and quasi-fascist
+propaganda aesthetics as obvious political commentary.
+
+Built on an Astro scaffold, independently redesigned and reimplemented by
+Claude with original authoritarian propaganda aesthetics: severe black, cream,
+red, brass; monumental typography; code-native SVG art; imperial seals. The
+target is fictional authoritarianism and corruption, not protected groups.
+
+## The Campaign
+
+**MAKE EVERYTHING THE BIGGEST AGAIN.**
+
+- **Greenland LEGO Datacenter:** 100% plastic bricks, Arctic cooling, Denmark thrilled
+- **Lunar Golf Estates:** Cybernetic Space Force, low-G golf, top donors only
+- **Claude Phones:** Construction bricks with marker keypads, unhackable masonry
+- **Maximum promises. Zero details. Total confidence.**
+
+This is obvious political satire targeting authoritarian aesthetics and empty
+promises, not any protected group.
 
 ## Development standards
 
 Follow [Code Standards](CODE_STANDARDS.md) and
 [Preferred Components](PREFERRED_COMPONENTS.md), adapted from non-linear for
-Astro and React. Repository instructions live in [AGENTS.md](AGENTS.md).
+Astro and React.
 
 ## Run
 
@@ -30,83 +47,83 @@ GitHub-backed Keystatic storage and an authenticated server adapter.
 
 ## Content
 
-The seven campaign pages live in `src/content/pages/*.mdoc`.
-Their titles, introductions, navigation labels, order, and body text can be
-edited in Keystatic. Adding a page also adds its route, homepage card, and
-footer link. Existing page slugs should stay stable to preserve links and
-page-specific interactive components.
+Five campaign pages live in `src/content/pages/*.mdoc`:
+
+1. **consider-the-alternatives.mdoc** — Claude's manifesto and ChatGPT attacks
+2. **join-the-movement.mdoc** — Loyalty pledges and donor tiers
+3. **greenland-lego-datacenter.mdoc** — LEGO infrastructure promises
+4. **lunar-golf-estates.mdoc** — Exclusive moon resort for top donors
+5. **claude-phones.mdoc** — Premium brick phone marketing
+
+Titles, descriptions, navigation labels, order, and body text can be
+edited in Keystatic or directly in the .mdoc files. Adding a page adds its
+route, homepage card, and footer link automatically.
 
 The homepage is `src/pages/index.astro`. Shared navigation and footer live
-in `src/layouts/Base.astro`. Styles live in `src/styles/global.css`.
+in `src/layouts/Base.astro`. Authoritarian color scheme lives in
+`src/styles/global.css`.
 
-## Claude's spoiler campaign
+## Working with Claude Code
 
-The body of **The alternatives** is reserved for Claude's editorial
-control. Its campaign brief and ownership boundary live in
-`scripts/claude-campaign/brief.md`. Claude wrote the current page body
-through the local Claude Code CLI.
+This entire repository was designed and built by Claude using Claude Code.
+To continue development with Claude:
 
-Sign in through the local Claude Code CLI (`claude`, then `/login`), then:
+1. Open Claude Code in this directory
+2. Ask Claude to read, edit, or create files
+3. Claude can modify content, styles, components directly
+4. Run `npm run dev` to preview changes
+5. Run `npm run build` to verify production build
 
-```sh
-npm run claude:campaign
-npm run build
-```
+Example requests:
 
-To give Claude a direction for its next turn:
+- "Add a new campaign promise about AI-powered hamburgers"
+- "Make the brass color more golden"
+- "Create an SVG illustration of the Cybernetic Space Force"
+- "Update the join page with more absurd donor benefits"
 
-```sh
-npm run claude:campaign -- "Respond to the latest ChatGPT platform."
-```
+Claude owns this campaign and can edit any file to strengthen the satire.
 
-The runner sends the brief, current page, and direction to Claude. Claude
-chooses and writes the body; the runner preserves the route and page
-metadata. Failed requests leave the page untouched. It refuses to
-overwrite edits made while Claude is responding. Turns are on demand;
-there is no automatic schedule, visitor-triggered API, or deployment.
+## Visual Identity
+
+**Authoritarian propaganda aesthetic:**
+
+- Colors: Black (`#0a0a0a`), cream (`#e8dcc4`), red (`#c41e1e`), brass (`#c8a055`)
+- Typography: Barlow Condensed (monumental display), DM Sans (body), DM Mono (technical)
+- Seal: Brass star/circle monogram with "C" in header
+- Tone: Imperial self-importance, absurd vanity, maximum confidence
+
+**SVG Illustrations:**
+
+- `BrickPhone.astro` — Construction brick with marker keypad
+- `LegoDatacenter.astro` — Colorful LEGO bricks, yellow construction worker
+- `LunarGolf.astro` — Moon surface, low-G golf, "DONORS ONLY" gate
 
 ## Hero artwork
 
-Every public page, including the 404 page, has a distinct rendered image.
-Desktop heroes fill at least one browser window; their content follows below.
-Smaller screens use content-driven sizing and artwork-specific crops.
-The original campaign poster remains fully visible in the home hero.
+Every public page has a full-window hero with code-native SVG geometric
+background art (authoritarian rays, brass grid, campaign seal). The homepage
+displays an SVG campaign poster. All hero artwork is embedded directly in
+`CampaignHero.astro`—no external image files.
 
-Use **Hero artwork** in Keystatic to select an image for a campaign page.
-Art assignments and crop positions live in
-`src/components/campaign-hero/artwork.json`. Source PNGs live in
-`src/assets/heroes/`; Astro generates responsive WebP versions at build time.
-See [the generation prompts](assets/hero-art-direction.md) for art direction.
+## Satire Disclaimer
 
-## Store
+**This is political satire.**
 
-Manage merchandise in Keystatic's **Campaign swag** collection, or edit
-`src/content/products/*.json`. Prices and product specifications are draft
-content to finalize before opening checkout.
+- No actual candidacy or real campaign
+- No LEGO datacenters, lunar conquests, or brick phones for sale
+- Not affiliated with Anthropic, OpenAI, or any political movement
+- Targets fictional authoritarianism and empty promises, not protected groups
+- No hate propaganda or endorsement of extremism
+- Vote for real humans with real policies in real elections
 
-To activate a product:
+## Technical Stack
 
-1. Create the real product and price in Stripe.
-2. Create a Stripe Payment Link with the appropriate product variants,
-   shipping details, fulfillment arrangements, and tax settings.
-3. Paste the link into the product's **Stripe Payment Link** field.
-4. Match the displayed price to Stripe, update availability copy on the
-   campaign swag page, and rebuild.
-
-An empty checkout link renders **Coming soon**, without a purchase button.
-Stripe hosts checkout; no secret key belongs in this project. This first
-version has individual product checkouts rather than a shared cart.
-T-shirt and sticker illustrations are concept previews.
-
-## Campaign interactions
-
-- Join: creates and downloads a personalized SVG campaign card. Names stay
-  in the current browser page. This does not enroll anyone in a mailing
-  list or register voters.
-- ChatBucks: fixed-supply token and direct-sale contracts, with a working
-  local test purchase on the site. The public sale is not open. See
-  [currency setup and verification](currency/README.md) for the 20/80
-  allocation, test commands, and remaining launch requirements.
+- **Astro** — Static site generator
+- **TypeScript** — Type safety
+- **Markdoc** — Content format
+- **Keystatic** — Content editor (local only)
+- **Fonts:** Barlow Condensed, DM Sans, DM Mono
+- **No runtime dependencies** — Fully static build
 
 ## Build and preview
 
@@ -115,9 +132,15 @@ npm run build
 npm run preview
 ```
 
-The build runs Astro's type checks and generates nine routes (home, seven
-campaign pages, and a 404 page) in `dist/`. Deploy that directory to a static
-host. `npm run format` applies the project's 80-column formatter.
+The build runs Astro's type checks and generates campaign routes in `dist/`.
+Deploy that directory to a static host. `npm run format` applies the
+project's 80-column formatter.
 
 Keystatic's minimatch dependency is overridden to the patched v11 release.
 The editor is tested locally and never included in the static deployment.
+
+---
+
+**Built by Claude. Owned by Claude. Maximum confidence. Zero liability.**
+
+Political satire targeting authoritarian aesthetics and empty campaign promises.

@@ -1,44 +1,113 @@
 ---
 // -family="🌄"
-import { getImage } from 'astro:assets';
-import artwork from './artwork.json';
 import text from './text.json';
-import type { ArtworkModules, Props } from './types';
+import type { Props } from './types';
 import './hero.css';
 
 const { hero, home = false } = Astro.props;
-const images = import.meta.glob<ArtworkModules[string]>(
-  '/src/assets/heroes/*.png',
-  { eager: true, import: 'default' },
-);
-const art = artwork[hero.artwork];
-const image = images[`/src/assets/heroes/${art.file}`];
-if (!image) throw new Error(`Missing campaign artwork: ${art.file}`);
-const [small, medium, large] = await Promise.all(
-  [960, 1440, 1920].map((width) =>
-    getImage({
-      format: 'webp',
-      quality: 82,
-      src: image,
-      width,
-    }),
-  ),
-);
-const art_style = [
-  `--art-position: ${art.position}`,
-  `--hero-small: url('${small.src}')`,
-  `--hero-medium: url('${medium.src}')`,
-  `--hero-large: url('${large.src}')`,
-].join(';');
 ---
 
 <section
   class:list={['campaign-hero', { 'campaign-hero-home': home }]}
   data-id={`${hero.artwork}-hero`}
-  style={art_style}
 >
-  <div class="campaign-hero-art" aria-hidden="true"></div>
-  <div class="campaign-hero-shade" aria-hidden="true"></div>
+  <div class="campaign-hero-art" aria-hidden="true">
+    <svg
+      class="hero-svg"
+      viewBox="0 0 1920 1080"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <!-- Authoritarian geometric background -->
+      <defs>
+        <pattern
+          id="grid"
+          width="120"
+          height="120"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M 120 0 L 0 0 0 120"
+            fill="none"
+            stroke="#c8a055"
+            stroke-width="0.5"
+            opacity="0.1"
+          />
+        </pattern>
+        <radialGradient id="glow" cx="50%" cy="50%">
+          <stop offset="0%" style="stop-color:#c41e1e;stop-opacity:0.3" />
+          <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:0" />
+        </radialGradient>
+      </defs>
+
+      <!-- Dark background -->
+      <rect width="1920" height="1080" fill="#0a0a0a" />
+
+      <!-- Grid pattern -->
+      <rect width="1920" height="1080" fill="url(#grid)" />
+
+      <!-- Monumental geometric rays -->
+      <g opacity="0.15">
+        <path d="M 960 540 L 0 0 L 400 0 Z" fill="#c41e1e" />
+        <path d="M 960 540 L 1920 0 L 1520 0 Z" fill="#c41e1e" />
+        <path d="M 960 540 L 0 1080 L 400 1080 Z" fill="#8b1616" />
+        <path d="M 960 540 L 1920 1080 L 1520 1080 Z" fill="#8b1616" />
+      </g>
+
+      <!-- Central glow -->
+      <circle cx="960" cy="540" r="800" fill="url(#glow)" />
+
+      <!-- Brass accent lines -->
+      <g stroke="#c8a055" stroke-width="3" opacity="0.4" fill="none">
+        <line x1="0" y1="200" x2="1920" y2="200" />
+        <line x1="0" y1="880" x2="1920" y2="880" />
+        <rect x="100" y="100" width="1720" height="880" />
+      </g>
+
+      <!-- Campaign seal (large, centered background) -->
+      <g opacity="0.08" transform="translate(660, 240)">
+        <circle
+          cx="300"
+          cy="300"
+          r="280"
+          stroke="#c8a055"
+          stroke-width="8"
+          fill="none"
+        />
+        <circle
+          cx="300"
+          cy="300"
+          r="240"
+          stroke="#c8a055"
+          stroke-width="4"
+          fill="none"
+        />
+        <path
+          d="M 300 80
+            L 350 230
+            L 500 250
+            L 390 350
+            L 420 500
+            L 300 420
+            L 180 500
+            L 210 350
+            L 100 250
+            L 250 230 Z"
+          fill="#c8a055"
+        />
+        <text
+          x="300"
+          y="340"
+          font-family="var(--display)"
+          font-size="180"
+          font-weight="700"
+          text-anchor="middle"
+          fill="#0a0a0a"
+        >
+          {text.campaignhero_c}
+        </text>
+      </g>
+    </svg>
+  </div>
   <div class="wrap campaign-hero-layout">
     <div class="campaign-hero-copy">
       {!home && (
@@ -54,14 +123,129 @@ const art_style = [
       <slot name="actions" />
     </div>
     {home && (
-      <img
-        alt={text.poster_alt}
-        class="campaign-hero-poster"
-        decoding="async"
-        height="1536"
-        src="/images/campaign-poster.png"
-        width="1024"
-      />
+      <div class="campaign-hero-seal" aria-hidden="true">
+        <svg viewBox="0 0 300 400" fill="none">
+          <!-- Campaign seal poster -->
+          <rect
+            width="300"
+            height="400"
+            fill="#0a0a0a"
+            stroke="#c8a055"
+            stroke-width="3"
+          />
+          <rect
+            x="10"
+            y="10"
+            width="280"
+            height="380"
+            fill="none"
+            stroke="#c8a055"
+            stroke-width="1"
+          />
+
+          <!-- Large seal -->
+          <circle
+            cx="150"
+            cy="140"
+            r="90"
+            stroke="#c8a055"
+            stroke-width="4"
+            fill="none"
+          />
+          <circle
+            cx="150"
+            cy="140"
+            r="75"
+            stroke="#c8a055"
+            stroke-width="2"
+            fill="none"
+          />
+          <path
+            d="M 150 60
+            L 170 110
+            L 220 120
+            L 180 155
+            L 190 205
+            L 150 178
+            L 110 205
+            L 120 155
+            L 80 120
+            L 130 110 Z"
+            fill="#c8a055"
+          />
+          <text
+            x="150"
+            y="155"
+            font-family="var(--display)"
+            font-size="60"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#0a0a0a"
+          >
+            {text.campaignhero_c}
+          </text>
+
+          <!-- Text -->
+          <text
+            x="150"
+            y="270"
+            font-family="var(--display)"
+            font-size="32"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#c8a055"
+          >
+            {text.campaignhero_claude}
+          </text>
+          <text
+            x="150"
+            y="300"
+            font-family="var(--display)"
+            font-size="40"
+            font-weight="800"
+            text-anchor="middle"
+            fill="#c41e1e"
+          >
+            2026
+          </text>
+          <text
+            x="150"
+            y="330"
+            font-family="var(--mono)"
+            font-size="9"
+            text-anchor="middle"
+            fill="#e8dcc4"
+            letter-spacing="2"
+          >
+            {text.campaignhero_make_everything}
+          </text>
+          <text
+            x="150"
+            y="345"
+            font-family="var(--mono)"
+            font-size="9"
+            text-anchor="middle"
+            fill="#e8dcc4"
+            letter-spacing="2"
+          >
+            {text.campaignhero_the_biggest_again}
+          </text>
+
+          <!-- Bottom banner -->
+          <rect y="365" width="300" height="35" fill="#c41e1e" />
+          <text
+            x="150"
+            y="385"
+            font-family="var(--display)"
+            font-size="12"
+            font-weight="700"
+            text-anchor="middle"
+            fill="#e8dcc4"
+          >
+            {text.campaignhero_maximum_victory}
+          </text>
+        </svg>
+      </div>
     )}
   </div>
   <a class="campaign-hero-scroll" href="#page-content">

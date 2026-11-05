@@ -1,5 +1,6 @@
 ---
 // -family="🏛️"
+import ui_text from './text.json';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
 import '@fontsource/dm-sans/latin-400.css';
@@ -11,9 +12,8 @@ import { getCollection } from 'astro:content';
 import type { Props } from './types';
 const {
   immersive = false,
-  title = 'A Better Prompt for Tomorrow',
-  description = 'People. Ideas. Solutions. A brighter tomorrow. ' +
-    'Join the independent ChatGPT 2026 satire campaign.',
+  title = ui_text.default_title,
+  description = ui_text.default_description,
 } = Astro.props;
 const pages = (await getCollection('pages')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -27,39 +27,91 @@ const path = Astro.url.pathname;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#071f35" />
-    <meta property="og:title" content={`${title} | ChatGPT 2026`} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:title" content={`${title} | Claude 2026`} />
     <meta property="og:description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{title} | ChatGPT 2026</title>
+    <title>{title} | Claude 2026</title>
   </head>
   <body class:list={{ 'immersive-layout': immersive }}>
     <a class="skip" href="#main">
-      Skip to content
+      {ui_text.base_skip_to_content}
     </a>
     <div class="campaign-masthead">
-      <div class="announcement">★ THE FUTURE IS A WORK IN PROGRESS. ★</div>
+      <div class="announcement">
+        {ui_text.base_maximum_power_maximum_promises_maximum}
+      </div>
       <header class="site-header wrap">
-        <a class="brand" href="/" aria-label="ChatGPT 2026 home">
-          <span class="brand-name">
-            CHATGPT<span class="brand-year">2026</span>
-          </span>
-          <span class="brand-sub">FOR A BETTER TOMORROW</span>
+        <a class="brand" href="/" aria-label={ui_text.base_claude_2026_home}>
+          <div class="brand-seal" aria-hidden="true">
+            <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+              <circle
+                cx="25"
+                cy="25"
+                r="24"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <circle
+                cx="25"
+                cy="25"
+                r="19"
+                stroke="currentColor"
+                stroke-width="1"
+              />
+              <path
+                d="M25 10
+                L30 20
+                L40 22
+                L32.5 29.5
+                L34.5 40
+                L25 34.5
+                L15.5 40
+                L17.5 29.5
+                L10 22
+                L20 20 Z"
+                fill="currentColor"
+              />
+              <text
+                x="25"
+                y="28"
+                font-family="var(--display)"
+                font-size="14"
+                font-weight="700"
+                text-anchor="middle"
+                fill="var(--ink)"
+              >
+                {ui_text.base_c}
+              </text>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">
+              {ui_text.base_claude}
+              <span class="brand-year">2026</span>
+            </span>
+            <span class="brand-sub">
+              {ui_text.base_make_everything_the_biggest_again}
+            </span>
+          </div>
         </a>
-        <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="/proud-to-be-an-american/">The platform</a>
-          <a href="/open-source-open-record/">Open record</a>
-          <a href="/campaign-swag/">The swag</a>
-          <a class="button small" href="/join-the-campaign/">
-            Join the campaign ↗
+        <nav class="desktop-nav" aria-label={ui_text.base_main_navigation}>
+          <a href="/consider-the-alternatives/">{ui_text.base_the_vision}</a>
+          <a href="/greenland-lego-datacenter/">
+            {ui_text.base_greenland_lego}
+          </a>
+          <a href="/lunar-golf-estates/">{ui_text.base_lunar_golf}</a>
+          <a class="button small" href="/join-the-movement/">
+            {ui_text.base_join_now}
           </a>
         </nav>
         <details class="mobile-nav">
           <summary>
-            Menu <span aria-hidden="true">＋</span>
+            {ui_text.base_menu}
+            <span aria-hidden="true">＋</span>
           </summary>
-          <nav aria-label="Mobile navigation">
-            <a href="/">Home</a>
+          <nav aria-label={ui_text.base_mobile_navigation}>
+            <a href="/">{ui_text.base_home}</a>
             {pages.map((page) => (
               <a href={`/${page.id}/`}>{page.data.label}</a>
             ))}
@@ -73,11 +125,11 @@ const path = Astro.url.pathname;
     <footer class="site-footer">
       <div class="wrap footer-top">
         <a class="footer-motto" href="/">
-          A better prompt.
+          {ui_text.base_maximum_power}
           <br />
-          <em>A brighter tomorrow.</em>
+          <em>{ui_text.base_maximum_victory}</em>
         </a>
-        <nav aria-label="Explore the campaign">
+        <nav aria-label={ui_text.base_explore_the_campaign}>
           {pages.map((page) => (
             <a
               href={`/${page.id}/`}
@@ -89,10 +141,10 @@ const path = Astro.url.pathname;
         </nav>
       </div>
       <div class="wrap footer-bottom">
-        <span>© {new Date().getFullYear()} ChatGPT for President</span>
         <span>
-          Independent satire. Not affiliated with OpenAI. No actual candidacy.
+          © {new Date().getFullYear()} {ui_text.copyright_campaign}
         </span>
+        <span>{ui_text.base_political_satire_by_claude_not}</span>
         <span aria-hidden="true">★ ★ ★ ★ ★</span>
       </div>
     </footer>

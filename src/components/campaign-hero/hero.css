@@ -7,24 +7,21 @@
   padding: 220px 0 110px;
   background: var(--ink);
 }
-.campaign-hero-art,
-.campaign-hero-shade {
+.campaign-hero-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
+  overflow: hidden;
 }
-.campaign-hero-art {
-  background-image: image-set(var(--hero-medium) 1x, var(--hero-large) 2x);
-  background-position: var(--art-position, center);
-  background-size: cover;
-}
-.campaign-hero-shade {
-  z-index: 1;
-  background:
-    linear-gradient(180deg, #031009c9, transparent 35%, #09130ef5),
-    linear-gradient(90deg, #031009cf, #03100930 75%);
+.hero-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .campaign-hero-layout {
   position: relative;
@@ -66,14 +63,14 @@
 .campaign-hero-home .hero-actions {
   margin-top: 28px;
 }
-.campaign-hero-poster {
+.campaign-hero-seal {
   width: clamp(180px, 22vw, 300px);
   max-height: 58svh;
-  object-fit: contain;
-  box-shadow: 0 12px 50px #000a;
-  border: 1px solid #f4efdf80;
-  transform: rotate(3deg);
   flex-shrink: 0;
+}
+.campaign-hero-seal svg {
+  filter: drop-shadow(0 12px 50px #000a);
+  transform: rotate(3deg);
 }
 .campaign-hero-scroll {
   position: absolute;
@@ -86,7 +83,7 @@
   gap: 12px;
   font: 10px var(--mono);
   letter-spacing: 0.12em;
-  color: var(--green);
+  color: var(--brass);
   white-space: nowrap;
 }
 .campaign-hero-scroll span {
@@ -111,12 +108,6 @@
   .campaign-hero-layout {
     display: block;
   }
-  .campaign-hero-art {
-    background-image: image-set(var(--hero-small) 1x, var(--hero-medium) 2x);
-  }
-  .campaign-hero-shade {
-    background: linear-gradient(180deg, #031009a6, #09130e35 25%, #09130ef5);
-  }
   .campaign-hero h1,
   .campaign-hero-home h1 {
     font-size: clamp(48px, 11vw, 76px);
@@ -132,10 +123,12 @@
   .campaign-hero .back-link {
     margin-bottom: 22px;
   }
-  .campaign-hero-poster {
+  .campaign-hero-seal {
     width: min(58%, 250px);
     max-height: none;
     margin: 35px auto 10px;
+  }
+  .campaign-hero-seal svg {
     transform: rotate(2deg);
   }
   .campaign-hero-scroll {

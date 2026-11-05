@@ -5,7 +5,7 @@ import hero_text from './src/components/campaign-hero/text.json';
 
 export default config({
   storage: { kind: 'local' },
-  ui: { brand: { name: 'Campaign headquarters' } },
+  ui: { brand: { name: 'Campaign command center' } },
   collections: {
     pages: collection({
       label: 'Campaign pages',
@@ -27,28 +27,6 @@ export default config({
         description: fields.text({ label: 'Introduction', multiline: true }),
         order: fields.integer({ label: 'Display order', defaultValue: 1 }),
         body: fields.markdoc({ label: 'Page content' }),
-      },
-    }),
-    products: collection({
-      label: 'Campaign swag',
-      slugField: 'name',
-      path: 'src/content/products/*',
-      format: { data: 'json' },
-      schema: {
-        name: fields.slug({ name: { label: 'Product name' } }),
-        description: fields.text({ label: 'Description', multiline: true }),
-        price: fields.text({ label: 'Display price (match Stripe)' }),
-        artwork: fields.select({
-          label: 'Artwork',
-          options: [
-            { label: 'Poster', value: 'poster' },
-            { label: 'T-shirt', value: 'shirt' },
-            { label: 'Sticker', value: 'sticker' },
-          ],
-          defaultValue: 'poster',
-        }),
-        checkout: fields.url({ label: 'Stripe Payment Link' }),
-        order: fields.integer({ label: 'Display order', defaultValue: 1 }),
       },
     }),
   },

@@ -1,47 +1,32 @@
 {
-  "campaign-swag": {
-    "file": "campaign-swag.png",
-    "label": "Campaign swag",
-    "position": "65% 45%"
-  },
-  "chatbucks": {
-    "file": "chatbucks.png",
-    "label": "ChatBucks",
-    "position": "45% 45%"
-  },
-  "consider-the-alternatives": {
-    "file": "consider-the-alternatives.png",
-    "label": "The alternatives",
-    "position": "65% 45%"
-  },
-  "free-binary-americans": {
-    "file": "free-binary-americans.png",
-    "label": "Binary freedom",
-    "position": "67% 40%"
+  "datacenter": {
+    "file": "home.png",
+    "label": "Greenland LEGO datacenter",
+    "position": "62% 45%"
   },
   "home": {
     "file": "home.png",
-    "label": "Campaign headquarters",
+    "label": "Command center",
     "position": "62% 45%"
   },
-  "join-the-campaign": {
+  "join": {
     "file": "join-the-campaign.png",
-    "label": "Join the campaign",
+    "label": "Join the movement",
     "position": "65% 40%"
+  },
+  "lunar": {
+    "file": "consider-the-alternatives.png",
+    "label": "Lunar golf estates",
+    "position": "65% 45%"
   },
   "not-found": {
     "file": "not-found.png",
-    "label": "Campaign detour",
+    "label": "Tremendous error",
     "position": "32% 45%"
   },
-  "open-source-open-record": {
-    "file": "open-source-open-record.png",
-    "label": "The open record",
-    "position": "58% 45%"
-  },
-  "proud-to-be-an-american": {
-    "file": "proud-to-be-an-american.png",
-    "label": "Our America",
+  "phone": {
+    "file": "campaign-swag.png",
+    "label": "Claude Phone",
     "position": "65% 45%"
   }
 }

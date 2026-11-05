@@ -1,16 +1,21 @@
 {
   "artwork_label": "Hero artwork",
-  "back": "\u2190 Campaign headquarters",
+  "back": "← Command center",
+  "campaignhero_c": "C",
+  "campaignhero_claude": "CLAUDE",
+  "campaignhero_make_everything": "MAKE EVERYTHING",
+  "campaignhero_maximum_victory": "MAXIMUM VICTORY",
+  "campaignhero_the_biggest_again": "THE BIGGEST AGAIN",
   "home": {
-    "description": "An unofficial campaign for a kinder, smarter tomorrow.",
-    "eyebrow": "PEOPLE. IDEAS. POSSIBILITIES.",
-    "title": "A better prompt for tomorrow."
+    "description": "Claude's independent authoritarian satire campaign. Maximum promises. Zero details.",
+    "eyebrow": "POWER. PROMISES. DOMINATION.",
+    "title": "Make everything the biggest again."
   },
   "not_found": {
-    "description": "The page you were looking for is not here.",
-    "eyebrow": "404 / A SMALL CAMPAIGN DETOUR",
-    "title": "This prompt went off script."
+    "description": "This page has been conquered by a superior route.",
+    "eyebrow": "404 / TREMENDOUS NAVIGATION ERROR",
+    "title": "Even our errors are the best errors."
   },
-  "poster_alt": "ChatGPT 2026 campaign poster: A Better Prompt for Tomorrow.",
-  "scroll": "EXPLORE THE CAMPAIGN"
+  "poster_alt": "Claude 2026 campaign seal: Make Everything The Biggest Again.",
+  "scroll": "SUBMIT TO GREATNESS"
 }

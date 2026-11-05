@@ -1,10 +1,11 @@
 ---
 // -family="📜"
+import ui_text from './text.json';
 import Base from '../layouts/Base.astro';
 import CampaignHero from '../components/campaign-hero/CampaignHero.astro';
-import JoinCard from '../components/JoinCard.astro';
-import Shop from '../components/Shop.astro';
-import TokenSale from '../components/chatbucks/TokenSale.astro';
+import BrickPhone from '../components/BrickPhone.astro';
+import LegoDatacenter from '../components/LegoDatacenter.astro';
+import LunarGolf from '../components/LunarGolf.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const pages = (await getCollection('pages')).sort(
@@ -33,12 +34,26 @@ const { Content } = await render(page);
       <div class="article-body">
         <Content />
       </div>
-      {page.id === 'join-the-campaign' && <JoinCard />}
-      {page.id === 'campaign-swag' && <Shop />}
-      {page.id === 'chatbucks' && <TokenSale />}
+      {page.id === 'claude-phones' && (
+        <div class="interactive-panel" style="grid-template-columns: 1fr;">
+          <div style="max-width: 200px; margin: 0 auto;">
+            <BrickPhone />
+          </div>
+        </div>
+      )}
+      {page.id === 'greenland-lego-datacenter' && (
+        <div class="interactive-panel" style="grid-template-columns: 1fr;">
+          <LegoDatacenter />
+        </div>
+      )}
+      {page.id === 'lunar-golf-estates' && (
+        <div class="interactive-panel" style="grid-template-columns: 1fr;">
+          <LunarGolf />
+        </div>
+      )}
       <a class="next-page" href={`/${next.id}/`}>
         <span>
-          <span class="eyebrow">KEEP THE IDEAS COMING</span>
+          <span class="eyebrow">{ui_text.page_continue_the_domination}</span>
           <strong>{next.data.title}</strong>
         </span>
         <span aria-hidden="true">↗</span>
