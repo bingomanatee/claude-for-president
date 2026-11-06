@@ -1,0 +1,10 @@
+---
+// -family="🏆🏛️"
+import Base from '../layouts/Base.astro';
+import TrophyEditor from '../components/trophies/TrophyEditor.astro';
+import text from '../components/trophies/text.json';
+---
+
+<Base title={text.editor_heading} description={text.editor_intro}>
+  <TrophyEditor />
+</Base>

@@ -6,6 +6,7 @@ import CampaignHero from '../components/campaign-hero/CampaignHero.astro';
 import BrickPhone from '../components/BrickPhone.astro';
 import LegoDatacenter from '../components/LegoDatacenter.astro';
 import LunarGolf from '../components/LunarGolf.astro';
+import TrophyShop from '../components/trophies/TrophyShop.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const pages = (await getCollection('pages')).sort(
@@ -51,6 +52,7 @@ const { Content } = await render(page);
           <LunarGolf />
         </div>
       )}
+      {page.id === 'imperial-trophies' && <TrophyShop />}
       <a class="next-page" href={`/${next.id}/`}>
         <span>
           <span class="eyebrow">{ui_text.page_continue_the_domination}</span>

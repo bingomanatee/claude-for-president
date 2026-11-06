@@ -1,0 +1,131 @@
+---
+// -family="🏆🖼️"
+import { getImage } from 'astro:assets';
+import portrait from '../../assets/candidates/confidence-titan.png';
+import text from './text.json';
+import './trophies.css';
+const claude = await getImage({ src: portrait, width: 800, format: 'webp' });
+---
+
+<claude-trophy-editor
+  class="wrap trophy-editor"
+  data-id="trophy-editor"
+  data-claude-portrait={claude.src}
+>
+  <h1>{text.editor_heading}</h1>
+  <p class="trophy-intro">{text.editor_intro}</p>
+  <section data-entry>
+    <form data-coupon-form class="coupon-form" data-id="trophy-coupon-form">
+      <label for="portrait-coupon">{text.coupon_code}</label>
+      <input
+        id="portrait-coupon"
+        name="coupon"
+        required
+        maxlength="36"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="button" type="submit">
+        {text.coupon_submit}
+      </button>
+    </form>
+  </section>
+  <section data-coupon-ready hidden>
+    <h2>{text.coupon_heading}</h2>
+    <p>{text.coupon_description}</p>
+    <code data-coupon-code></code>
+    <div class="trophy-actions">
+      <button type="button" class="text-link" data-coupon-download>
+        {text.coupon_download}
+      </button>
+      <button type="button" class="button" data-redeem>
+        {text.coupon_submit}
+      </button>
+    </div>
+  </section>
+  <section data-editor hidden>
+    <div class="portrait-workbench">
+      <div class="portrait-fields">
+        <label for="trophy-name">{text.name}</label>
+        <input
+          id="trophy-name"
+          maxlength="60"
+          data-name
+          autocomplete="name"
+          placeholder={text.name_placeholder}
+        />
+        <label for="trophy-skill">{text.skill}</label>
+        <textarea
+          id="trophy-skill"
+          maxlength="120"
+          rows="3"
+          data-skill
+          placeholder={text.skill_placeholder}
+        ></textarea>
+        <p class="portrait-field-label">{text.photo}</p>
+        <div class="trophy-actions">
+          <button type="button" class="button" data-camera>
+            {text.camera}
+          </button>
+          <label class="photo-upload" for="trophy-photo">
+            {text.upload}
+          </label>
+          <input
+            id="trophy-photo"
+            class="photo-input"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            data-photo
+          />
+        </div>
+        <p class="trophy-privacy">{text.photo_privacy}</p>
+        <div data-camera-area hidden>
+          <video autoplay muted playsinline data-video></video>
+          <div class="trophy-actions">
+            <button type="button" class="button" data-capture>
+              {text.capture}
+            </button>
+            <button type="button" class="text-link" data-stop-camera>
+              {text.stop_camera}
+            </button>
+          </div>
+        </div>
+        <button class="button" type="button" data-download disabled>
+          {text.download}
+        </button>
+      </div>
+      <div class="portrait-preview">
+        <canvas
+          width="1600"
+          height="1100"
+          data-portrait
+          aria-label={text.editor_heading}
+        ></canvas>
+      </div>
+    </div>
+  </section>
+  <p data-physical hidden>
+    {text.physical_order}
+  </p>
+  <p data-editor-status role="status" class="trophy-status"></p>
+  <p>
+    <a class="text-link" href="/imperial-trophies/">
+      {text.back}
+    </a>
+  </p>
+</claude-trophy-editor>
+<script>
+  import { TrophyEditorController } from './editor-controller';
+  class ClaudeTrophyEditor extends HTMLElement {
+    private controller?: TrophyEditorController;
+    connectedCallback(): void {
+      this.controller = new TrophyEditorController(this);
+    }
+    disconnectedCallback(): void {
+      this.controller?.dispose();
+    }
+  }
+  if (!customElements.get('claude-trophy-editor')) {
+    customElements.define('claude-trophy-editor', ClaudeTrophyEditor);
+  }
+</script>

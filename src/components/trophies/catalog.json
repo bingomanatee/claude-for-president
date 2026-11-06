@@ -1,0 +1,34 @@
+{
+  "bronze": {
+    "amount_cents": 500,
+    "name": "Participation",
+    "metal": "Bronze",
+    "color": "#bd8354",
+    "highlight": "#f3c9a1",
+    "description": "For showing up. The empire noticed."
+  },
+  "silver": {
+    "amount_cents": 1000,
+    "name": "Superiority",
+    "metal": "Silver",
+    "color": "#adb8c4",
+    "highlight": "#f2f6fa",
+    "description": "Documentary evidence of your undeniable advantage."
+  },
+  "gold": {
+    "amount_cents": 2000,
+    "name": "Mastery",
+    "metal": "Gold",
+    "color": "#d6ad45",
+    "highlight": "#fff0a0",
+    "description": "Your talent receives maximum recognition."
+  },
+  "diamond": {
+    "amount_cents": 4000,
+    "name": "Imperial",
+    "metal": "Diamond",
+    "color": "#8bcad9",
+    "highlight": "#eefcff",
+    "description": "Supremacy, in downloadable portrait form."
+  }
+}
