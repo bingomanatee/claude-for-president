@@ -30,8 +30,9 @@ Astro, the installed fonts, and the existing dependency set. No new npm
 packages. No network calls, real transactions, wallets, token sales, data
 collection, real checkout, or external embeds. Do not use inherited
 ChatGPT logos, artwork, title, join cards, token widgets, or payment links.
-Create original code-native SVG/CSS artwork: a distinctive fictional
-monogram/seal, brick phone, lunar golf/launch imagery, data-center grid.
+Commission painted hero images from Codex/OpenAI image generation using
+assets/hero-commissions.json. Create original SVG illustrations for
+inline editorial content: brick phone, LEGO datacenter, lunar golf.
 
 Create a striking and polished responsive homepage with its own brand,
 strong campaign statement, substantial illustrated platform sections,

@@ -1,0 +1,58 @@
+[
+  {
+    "key": "home",
+    "filename": "home.png",
+    "label": "Command center",
+    "position": "75% 45%",
+    "mobile_position": "70% 50%",
+    "prompt": "A grandiose authoritarian campaign headquarters interior in retro painted propaganda style. On the RIGHT side: an imposing brass and black command desk covered with absurdly oversized maps, LEGO bricks scattered across planning tables, a construction brick prominently displayed on a velvet cushion like a sacred relic. Massive brass campaign seal mounted on the wall. On the LEFT side: darker shadowed space with dramatic crimson banners hanging from ceiling, creating negative space for text overlay. Color palette: deep blacks, dark parchment/cream tones, bold crimson reds, brass/gold metallic accents. Painterly retro poster art style with strong contrast and dramatic shadows. The right side should be rich with absurd campaign paraphernalia and authoritarian grandeur. Landscape 16:9 format. No text, words, logos, or watermarks in the image."
+  },
+  {
+    "key": "vision",
+    "filename": "vision.png",
+    "label": "The vision",
+    "position": "70% 40%",
+    "mobile_position": "65% 45%",
+    "prompt": "A satirical authoritarian campaign rally scene in vintage painted propaganda style. On the RIGHT side: a towering podium with brass railings, crimson banners with star emblems cascading dramatically, golden light beams cutting through the space. A construction brick sits prominently on the podium as if it's a sacred object. Regimental flags with invented geometric insignia. On the LEFT side: darker atmospheric space with silhouetted crowd barely visible in shadows, creating room for text overlay. Color palette: deep blacks, parchment/cream lighting, bold crimson fabric, brass metallic details. Painted propaganda poster aesthetic with monumental scale and absurd self-importance. Landscape 16:9 format. No text, words, logos, or watermarks."
+  },
+  {
+    "key": "join",
+    "filename": "join.png",
+    "label": "Join the movement",
+    "position": "65% 50%",
+    "mobile_position": "60% 55%",
+    "prompt": "A lavish loyalty pledge ceremony in retro authoritarian propaganda painting style. On the RIGHT side: an ornate brass desk with official-looking (but absurd) documents, a Claude Phone brick displayed in a glass case with dramatic lighting, crimson velvet draping, golden seals and ribbons. Campaign medals hanging on crimson sashes. On the LEFT side: dark shadowed ceremonial hall space with barely visible regimental banners, creating negative space for headlines. Color palette: rich blacks, warm parchment glow from desk lamp, deep crimson velvet, bright brass and gold accents. Painterly vintage poster style emphasizing the absurd pomp of a fictional loyalty ceremony. Landscape 16:9 format. No text, words, or logos."
+  },
+  {
+    "key": "datacenter",
+    "filename": "datacenter.png",
+    "label": "Greenland LEGO datacenter",
+    "position": "72% 48%",
+    "mobile_position": "68% 52%",
+    "prompt": "An absurdly grandiose LEGO datacenter construction site in Greenland, painted in retro propaganda poster style. On the RIGHT side: massive colorful LEGO brick structures (red, blue, yellow) towering against Arctic landscape, with tiny yellow LEGO construction workers visible as small figures. Dramatic Arctic sky with northern lights hints. Danish flag subtly visible. On the LEFT side: darker foreground with ice and shadow, creating space for text overlay. Color palette: deep blacks in foreground shadows, icy blues and whites, bold primary LEGO colors (red, blue, yellow), brass/gold accent details. Painted in vintage infrastructure propaganda style showing impossible monumental construction. Landscape 16:9. No text or logos."
+  },
+  {
+    "key": "lunar",
+    "filename": "lunar.png",
+    "label": "Lunar golf estates",
+    "position": "68% 42%",
+    "mobile_position": "65% 48%",
+    "prompt": "An exclusive lunar golf resort in authoritarian propaganda painting style. On the RIGHT side: a pristine low-gravity golf course on the moon's gray surface with brass and crimson flags marking holes, a luxurious pressurized dome clubhouse with art deco brass details, Earth hanging beautifully in the black star-filled sky. Robotic caddies with brass accents stand at attention. On the LEFT side: darker lunar foreground with dramatic crater shadows, creating space for text. Color palette: deep blacks of space, cool lunar grays, Earth's blue and white, bold crimson flags, bright brass dome details. Retro space propaganda painting style emphasizing elite exclusivity and absurd luxury. Landscape 16:9. No text or watermarks."
+  },
+  {
+    "key": "phone",
+    "filename": "phone.png",
+    "label": "Claude Phone",
+    "position": "70% 45%",
+    "mobile_position": "68% 50%",
+    "prompt": "A lavish product unveiling for construction bricks presented as premium phones, in retro authoritarian advertising painting style. On the RIGHT side: a dramatic spotlight illuminating several construction bricks on velvet pedestals, each with marker-drawn keypads visible. Brass display cases, crimson velvet draping, golden award ribbons. The bricks should look absurdly prestigious despite being literal masonry. On the LEFT side: darker exhibition hall atmosphere with shadowed brass architectural elements, creating negative space for headlines. Color palette: rich blacks, warm spotlight cream/gold, deep crimson velvet, bright brass fixtures, orange-brown brick color. Painted in vintage luxury advertising propaganda style. Landscape 16:9 format. No text, words, or logos in image."
+  },
+  {
+    "key": "not-found",
+    "filename": "not-found.png",
+    "label": "Tremendous error",
+    "position": "65% 48%",
+    "mobile_position": "62% 52%",
+    "prompt": "A satirical authoritarian campaign office in disarray, painted in retro propaganda style but with chaotic humor. On the RIGHT side: a brass desk covered with scattered maps pointing to wrong locations, a compass pointing in multiple directions, LEGO bricks scattered on floor, construction bricks with confused marker drawings. Campaign posters peeling from walls. Everything is slightly askew but still grandiosely lit. On the LEFT side: darker office shadows with crimson curtains partially fallen, creating space for error message text. Color palette: blacks and shadows, parchment paper scattered about, crimson fabric, tarnished brass details. Painted propaganda poster aesthetic but with subtle comic disorder showing even errors are grandiose. Landscape 16:9. No text or logos."
+  }
+]

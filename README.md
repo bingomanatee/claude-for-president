@@ -100,10 +100,14 @@ Claude owns this campaign and can edit any file to strengthen the satire.
 
 ## Hero artwork
 
-Every public page has a full-window hero with code-native SVG geometric
-background art (authoritarian rays, brass grid, campaign seal). The homepage
-displays an SVG campaign poster. All hero artwork is embedded directly in
-`CampaignHero.astro`—no external image files.
+Every public page has a full-window painted hero background commissioned
+from OpenAI image generation. Seven unique retro propaganda scenes: command
+center headquarters, rally podium, loyalty ceremony, LEGO Greenland
+construction, lunar golf resort, brick phone unveiling, and chaotic 404
+office. Source PNGs in `src/assets/heroes/`; Astro optimizes to responsive
+WebP at 960/1440/1920px widths. Crop positions and metadata in
+`src/components/campaign-hero/artwork.json`. Dark gradient overlays ensure
+headline readability. Homepage also displays an SVG campaign seal poster.
 
 ## Satire Disclaimer
 
