@@ -3,6 +3,7 @@
 import ui_text from './text.json';
 import Base from '../layouts/Base.astro';
 import CampaignHero from '../components/campaign-hero/CampaignHero.astro';
+import CampaignPoster from '../components/campaign-hero/CampaignPoster.astro';
 import BrickPhone from '../components/BrickPhone.astro';
 import LegoDatacenter from '../components/LegoDatacenter.astro';
 import LunarGolf from '../components/LunarGolf.astro';
@@ -15,6 +16,7 @@ const pages = (await getCollection('pages')).sort(
 
 <Base immersive>
   <CampaignHero hero={{ artwork: 'home', ...hero_text.home }} home>
+    <CampaignPoster slot="artwork" />
     <h1 slot="title" data-id="home-hero-title">
       {ui_text.index_make}
       <br />

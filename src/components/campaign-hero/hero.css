@@ -59,10 +59,24 @@
   color: #f4efdfeb;
 }
 .campaign-hero-home .campaign-hero-copy {
-  max-width: 750px;
+  max-width: 640px;
+}
+.campaign-hero-home {
+  padding-top: 180px;
+}
+.campaign-hero-home .campaign-hero-layout {
+  align-items: center;
+}
+.campaign-home-poster {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  max-width: 32vw;
+  max-height: calc(100svh - 260px);
+  box-shadow: 0 18px 60px #0008;
 }
 .campaign-hero-home h1 {
-  font-size: clamp(78px, 8.5vw, 132px);
+  font-size: clamp(64px, 7vw, 104px);
 }
 .campaign-hero-home .hero-actions {
   margin-top: 28px;
@@ -102,6 +116,20 @@
   }
   .campaign-hero-layout {
     display: block;
+  }
+  .campaign-hero-home {
+    padding-top: 150px;
+  }
+  .campaign-hero-home .campaign-hero-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .campaign-home-poster {
+    order: -1;
+    width: min(100%, 340px);
+    max-width: 100%;
+    max-height: none;
   }
   .campaign-hero-art {
     background-image: image-set(var(--hero-small) 1x, var(--hero-medium) 2x);

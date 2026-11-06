@@ -1,0 +1,19 @@
+---
+// -family="🗳️"
+import { Image } from 'astro:assets';
+import poster from '../../assets/campaign/claude-for-president.png';
+import text from './text.json';
+---
+
+<Image
+  alt={text.poster_alt}
+  class="campaign-home-poster"
+  data-id="home-campaign-poster"
+  fetchpriority="high"
+  format="webp"
+  loading="eager"
+  quality={90}
+  sizes="(max-width: 760px) 84vw, 32vw"
+  src={poster}
+  widths={[360, 540, 720, 1080]}
+/>

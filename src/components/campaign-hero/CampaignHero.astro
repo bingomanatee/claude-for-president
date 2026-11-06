@@ -1,8 +1,7 @@
 ---
 // -family="🌄"
 import { getImage } from 'astro:assets';
-import CandidatePortrait from
-  '../candidate-portrait/CandidatePortrait.astro';
+import CandidatePortrait from '../candidate-portrait/CandidatePortrait.astro';
 import artwork from './artwork.json';
 import text from './text.json';
 import type { ArtworkModules, Props } from './types';
@@ -56,7 +55,9 @@ const art_style = [
       <p class="campaign-hero-intro">{hero.description}</p>
       <slot name="actions" />
     </div>
-    <CandidatePortrait />
+    <slot name="artwork">
+      <CandidatePortrait />
+    </slot>
   </div>
   <a class="campaign-hero-scroll" href="#page-content">
     <span aria-hidden="true">↓</span> {text.scroll}
