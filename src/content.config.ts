@@ -15,4 +15,16 @@ const pages = defineCollection({
     title: z.string(),
   }),
 });
-export const collections = { pages };
+const illustrations = defineCollection({
+  loader: glob({
+    base: './src/content/illustrations',
+    pattern: '**/*.json',
+  }),
+  schema: z.object({
+    alt: z.string().min(1),
+    caption: z.string().min(1),
+    file: z.string().regex(/^[a-z0-9-]+\.png$/),
+    name: z.string(),
+  }),
+});
+export const collections = { illustrations, pages };

@@ -1,0 +1,53 @@
+---
+// -family="🖼️🪴"
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import text from './text.json';
+import type { IllustrationModules, Props } from './types';
+
+const { art } = Astro.props;
+const record = await getEntry('illustrations', art);
+if (!record) throw new Error(`${text.invalid}: ${art}`);
+const images = import.meta.glob<IllustrationModules[string]>(
+  '/src/assets/illustrations/*.png',
+  { eager: true, import: 'default' },
+);
+const { alt, caption, file } = record.data;
+const source = images[`/src/assets/illustrations/${file}`];
+if (!source) throw new Error(`${text.invalid}: ${file}`);
+---
+
+<figure class="subpoint-illustration" data-id={`illustration-${art}`}>
+  <Image
+    alt={alt}
+    decoding="async"
+    format="webp"
+    loading="lazy"
+    quality={84}
+    sizes="(max-width: 480px) calc(100vw - 40px), 420px"
+    src={source}
+    width={840}
+    widths={[320, 420, 840]}
+  />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .subpoint-illustration {
+    margin: 24px 0 30px;
+    max-width: 420px;
+    width: 100%;
+  }
+  .subpoint-illustration img {
+    border: 1px solid var(--line, #ffffff30);
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+  .subpoint-illustration figcaption {
+    color: var(--muted, #bcb8ac);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+</style>

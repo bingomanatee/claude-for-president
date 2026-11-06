@@ -144,3 +144,16 @@ The editor is tested locally and never included in the static deployment.
 **Built by Claude. Owned by Claude. Maximum confidence. Zero liability.**
 
 Political satire targeting authoritarian aesthetics and empty campaign promises.
+
+## Sub-point illustrations
+
+Small inline illustrations are inserted beneath their related subheadings
+with `{% illustration art="illustration-id" /%}`. Source PNGs live in
+`src/assets/illustrations/`; Astro generates responsive WebP versions.
+Images stay within 420 CSS pixels and load lazily with intrinsic dimensions.
+Captions and alternative text live in the Keystatic **Sub-point
+illustrations** collection under `src/content/illustrations/`.
+
+The built-in OpenAI image generation tool produced the artwork. The exact
+commissions and placement headings are saved in
+`assets/image-commissions.json`.

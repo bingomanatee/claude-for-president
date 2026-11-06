@@ -1,0 +1,11 @@
+{
+  "alt": "Alternative text",
+  "art": "Illustration ID",
+  "body": "Page content",
+  "caption": "Caption",
+  "collection": "Sub-point illustrations",
+  "file": "Image filename",
+  "invalid": "Missing sub-point illustration",
+  "name": "Illustration name",
+  "tag": "Sub-point illustration"
+}
