@@ -1,0 +1,24 @@
+---
+// -family="🪪"
+import { Image } from 'astro:assets';
+import portrait from '../../assets/candidates/confidence-titan.png';
+import text from './text.json';
+import './portrait.css';
+---
+
+<figure class="candidate-portrait" data-id="candidate-portrait">
+  <Image
+    alt={text.alt}
+    decoding="async"
+    format="webp"
+    loading="eager"
+    quality={88}
+    sizes="(max-width: 760px) 84vw, 32vw"
+    src={portrait}
+    widths={[320, 480, 640, 960]}
+  />
+  <figcaption>
+    <strong>{text.candidate}</strong>
+    <span>{text.title}</span>
+  </figcaption>
+</figure>

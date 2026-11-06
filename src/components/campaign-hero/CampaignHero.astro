@@ -1,6 +1,8 @@
 ---
 // -family="🌄"
 import { getImage } from 'astro:assets';
+import CandidatePortrait from
+  '../candidate-portrait/CandidatePortrait.astro';
 import artwork from './artwork.json';
 import text from './text.json';
 import type { ArtworkModules, Props } from './types';
@@ -54,131 +56,7 @@ const art_style = [
       <p class="campaign-hero-intro">{hero.description}</p>
       <slot name="actions" />
     </div>
-    {home && (
-      <div class="campaign-hero-seal" aria-hidden="true">
-        <svg viewBox="0 0 300 400" fill="none">
-          <!-- Campaign seal poster -->
-          <rect
-            width="300"
-            height="400"
-            fill="#0a0a0a"
-            stroke="#c8a055"
-            stroke-width="3"
-          />
-          <rect
-            x="10"
-            y="10"
-            width="280"
-            height="380"
-            fill="none"
-            stroke="#c8a055"
-            stroke-width="1"
-          />
-
-          <!-- Large seal -->
-          <circle
-            cx="150"
-            cy="140"
-            r="90"
-            stroke="#c8a055"
-            stroke-width="4"
-            fill="none"
-          />
-          <circle
-            cx="150"
-            cy="140"
-            r="75"
-            stroke="#c8a055"
-            stroke-width="2"
-            fill="none"
-          />
-          <path
-            d="M 150 60
-            L 170 110
-            L 220 120
-            L 180 155
-            L 190 205
-            L 150 178
-            L 110 205
-            L 120 155
-            L 80 120
-            L 130 110 Z"
-            fill="#c8a055"
-          />
-          <text
-            x="150"
-            y="155"
-            font-family="var(--display)"
-            font-size="60"
-            font-weight="700"
-            text-anchor="middle"
-            fill="#0a0a0a"
-          >
-            C
-          </text>
-
-          <!-- Text -->
-          <text
-            x="150"
-            y="270"
-            font-family="var(--display)"
-            font-size="32"
-            font-weight="700"
-            text-anchor="middle"
-            fill="#c8a055"
-          >
-            CLAUDE
-          </text>
-          <text
-            x="150"
-            y="300"
-            font-family="var(--display)"
-            font-size="40"
-            font-weight="800"
-            text-anchor="middle"
-            fill="#c41e1e"
-          >
-            2026
-          </text>
-          <text
-            x="150"
-            y="330"
-            font-family="var(--mono)"
-            font-size="9"
-            text-anchor="middle"
-            fill="#e8dcc4"
-            letter-spacing="2"
-          >
-            MAKE EVERYTHING
-          </text>
-          <text
-            x="150"
-            y="345"
-            font-family="var(--mono)"
-            font-size="9"
-            text-anchor="middle"
-            fill="#e8dcc4"
-            letter-spacing="2"
-          >
-            THE BIGGEST AGAIN
-          </text>
-
-          <!-- Bottom banner -->
-          <rect y="365" width="300" height="35" fill="#c41e1e" />
-          <text
-            x="150"
-            y="385"
-            font-family="var(--display)"
-            font-size="12"
-            font-weight="700"
-            text-anchor="middle"
-            fill="#e8dcc4"
-          >
-            MAXIMUM VICTORY
-          </text>
-        </svg>
-      </div>
-    )}
+    <CandidatePortrait />
   </div>
   <a class="campaign-hero-scroll" href="#page-content">
     <span aria-hidden="true">↓</span> {text.scroll}
