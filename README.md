@@ -161,3 +161,21 @@ illustrations** collection under `src/content/illustrations/`.
 The built-in OpenAI image generation tool produced the artwork. The exact
 commissions and placement headings are saved in
 `assets/image-commissions.json`.
+
+## Netlify hosting
+
+The static Claude site is deployed separately at
+<https://claude-for-president.netlify.app>. Its Netlify project ID is
+`76d31561-24bb-4ac6-9018-8b54d2ad97d7`. Run `netlify deploy --prod` from
+this checkout; `netlify.toml` builds the Astro site and publishes `dist`.
+The ignored `.netlify/state.json` links this checkout to that project.
+
+GPT is <https://claude-gpt-for-president.net> (Netlify project
+`chat-gpt-for-president`). Claude's trophy shop uses its existing payment
+API and Supabase database. No payment or database secrets are needed in
+this static site's environment. The backend's trophy origin setting
+controls Checkout return links and its explicit CORS allowlist supports
+the legacy Sites address. Physical fulfillment remains manual.
+
+The existing `.openai/hosting.json` is retained for source history and the
+previous Sites deployment; it does not control Netlify hosting.

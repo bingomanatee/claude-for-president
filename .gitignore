@@ -9,3 +9,5 @@ dist/
 currency/artifacts/
 currency/cache/
 src/components/chatbucks/deployment.local.json
+
+.netlify/
