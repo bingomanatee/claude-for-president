@@ -6,6 +6,8 @@ import CampaignHero from '../components/campaign-hero/CampaignHero.astro';
 import BrickPhone from '../components/BrickPhone.astro';
 import LegoDatacenter from '../components/LegoDatacenter.astro';
 import LunarGolf from '../components/LunarGolf.astro';
+import PhoneHeroAction from '../components/phone-shop/PhoneHeroAction.astro';
+import PhoneShop from '../components/phone-shop/PhoneShop.astro';
 import TrophyShop from '../components/trophies/TrophyShop.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
@@ -30,8 +32,11 @@ const { Content } = await render(page);
         eyebrow: page.data.eyebrow,
         title: page.data.title,
       }}
-    />
+    >
+      {page.id === 'claude-phones' && <PhoneHeroAction slot="actions" />}
+    </CampaignHero>
     <div class="wrap page-content" id="page-content">
+      {page.id === 'claude-phones' && <PhoneShop />}
       <div class="article-body">
         <Content />
       </div>

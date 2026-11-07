@@ -1,0 +1,14 @@
+{
+  "bulk_checkout_url": "https://buy.stripe.com/5kQ14p1L9abT8pc80w28801",
+  "bulk_payment_link_id": "plink_1UYzaPRfLJgUTcGYnw2BmH6X",
+  "checkout_url": "https://buy.stripe.com/cNifZj9dB6ZHfRE80w28800",
+  "currency": "USD",
+  "minimum_shelf_quantity": 4,
+  "payment_link_id": "plink_1UYzaORfLJgUTcGYbPh2veZ8",
+  "phone_amount_cents": 3000,
+  "phone_price_id": "price_1UYzZyRfLJgUTcGYII6SU6jG",
+  "phone_product_id": "prod_Va9tWXCj4iL89z",
+  "shelf_amount_cents": 500,
+  "shelf_price_id": "price_1UYza8RfLJgUTcGYaZdetben",
+  "shelf_product_id": "prod_Va9tQ5pmdGAF0P"
+}

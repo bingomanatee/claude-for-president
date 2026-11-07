@@ -1,0 +1,11 @@
+{
+  "bulk_action": "Buy four or more phones ↗",
+  "buy": "Buy a Claude Phone ↗",
+  "details": "A real brick with a marker keypad. A novelty, not a telephone.",
+  "hero_action": "Buy a Claude Phone — {price} ↘",
+  "price": "{price} per phone",
+  "shipping": "US shipping included. Applicable sales tax added at checkout.",
+  "title": "Own the innovation.",
+  "upsell": "Buy {quantity}+ phones and add a DIY Phone Shelf for {price} extra: one bag of brick mortar. Your phones become the shelf. Assembly enthusiastically delegated to you.",
+  "upsell_note": "The mortar bag is optional at checkout. This offer requires at least four phones."
+}

@@ -1,0 +1,16 @@
+---
+// -family="🧱📣"
+import catalog from './catalog.json';
+import text from './text.json';
+const price = new Intl.NumberFormat('en-US', {
+  currency: catalog.currency,
+  maximumFractionDigits: 0,
+  style: 'currency',
+}).format(catalog.phone_amount_cents / 100);
+---
+
+<div class="hero-actions" data-id="phone-hero-action">
+  <a class="button" href="#phone-shop">
+    {text.hero_action.replace('{price}', price)}
+  </a>
+</div>

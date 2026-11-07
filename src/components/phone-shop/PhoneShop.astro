@@ -1,0 +1,43 @@
+---
+// -family="🧱🛒"
+import catalog from './catalog.json';
+import text from './text.json';
+import './shop.css';
+
+const money = new Intl.NumberFormat('en-US', {
+  currency: catalog.currency,
+  maximumFractionDigits: 0,
+  style: 'currency',
+});
+const price = text.price.replace(
+  '{price}',
+  money.format(catalog.phone_amount_cents / 100),
+);
+const upsell = text.upsell
+  .replace('{quantity}', String(catalog.minimum_shelf_quantity))
+  .replace('{price}', money.format(catalog.shelf_amount_cents / 100));
+---
+
+<section
+  id="phone-shop"
+  class="phone-shop"
+  data-id="phone-shop"
+  aria-labelledby="phone-buy"
+>
+  <div>
+    <p class="eyebrow">{text.title}</p>
+    <h2 id="phone-buy">{price}</h2>
+    <p>{text.details}</p>
+    <p class="phone-shipping">{text.shipping}</p>
+    <a class="button" href={catalog.checkout_url}>
+      {text.buy}
+    </a>
+  </div>
+  <div class="phone-shelf-offer" data-id="phone-shelf-offer">
+    <p>{upsell}</p>
+    <a class="button" href={catalog.bulk_checkout_url}>
+      {text.bulk_action}
+    </a>
+    <p class="phone-shipping">{text.upsell_note}</p>
+  </div>
+</section>
