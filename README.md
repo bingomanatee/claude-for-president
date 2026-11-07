@@ -179,3 +179,13 @@ the legacy Sites address. Physical fulfillment remains manual.
 
 The existing `.openai/hosting.json` is retained for source history and the
 previous Sites deployment; it does not control Netlify hosting.
+
+## Integrated candidate artwork
+
+The seven campaign hero scenes use the ivory-and-brass Claude candidate
+painted into the setting, with matching lighting and perspective. Shared
+heroes no longer render a separate portrait card. The homepage campaign
+poster remains a deliberate foreground poster. Original scene masters are
+preserved beside the `*-integrated-v2.png` edits in `src/assets/heroes/`.
+The built-in image-generation prompts and identity reference are recorded
+in `assets/integrated-avatar-commissions.json`.

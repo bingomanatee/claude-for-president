@@ -20,6 +20,10 @@
   background-position: var(--art-position, center);
   background-size: cover;
 }
+.campaign-hero:not(.campaign-hero-home) .campaign-hero-art {
+  top: 145px;
+  height: calc(100% - 145px);
+}
 .campaign-hero-shade {
   z-index: 1;
   background:
@@ -36,7 +40,7 @@
 }
 .campaign-hero-copy {
   min-width: 0;
-  max-width: 1080px;
+  max-width: min(56vw, 760px);
   text-shadow: 0 2px 28px #0008;
 }
 .campaign-hero .back-link {
@@ -119,6 +123,13 @@
   }
   .campaign-hero-layout {
     display: block;
+  }
+  .campaign-hero-copy {
+    max-width: 100%;
+  }
+  .campaign-hero:not(.campaign-hero-home) .campaign-hero-art {
+    top: 116px;
+    height: calc(100% - 116px);
   }
   .campaign-hero-home {
     --poster-space: 174px;

@@ -1,44 +1,44 @@
 {
   "datacenter": {
-    "file": "datacenter.png",
+    "file": "datacenter-integrated-v2.png",
     "label": "Greenland LEGO datacenter",
-    "mobile_position": "68% 52%",
-    "position": "72% 48%"
+    "mobile_position": "68% top",
+    "position": "72% top"
   },
   "home": {
-    "file": "home.png",
+    "file": "home-integrated-v2.png",
     "label": "Command center",
     "mobile_position": "70% 50%",
     "position": "75% 45%"
   },
   "join": {
-    "file": "join.png",
+    "file": "join-integrated-v2.png",
     "label": "Join the movement",
-    "mobile_position": "60% 55%",
-    "position": "65% 50%"
+    "mobile_position": "60% top",
+    "position": "65% top"
   },
   "lunar": {
-    "file": "lunar.png",
+    "file": "lunar-integrated-v2.png",
     "label": "Lunar golf estates",
-    "mobile_position": "65% 48%",
-    "position": "68% 42%"
+    "mobile_position": "65% top",
+    "position": "68% top"
   },
   "not-found": {
-    "file": "not-found.png",
+    "file": "not-found-integrated-v2.png",
     "label": "Tremendous error",
-    "mobile_position": "62% 52%",
-    "position": "65% 48%"
+    "mobile_position": "62% top",
+    "position": "65% top"
   },
   "phone": {
-    "file": "phone.png",
+    "file": "phone-integrated-v2.png",
     "label": "Claude Phone",
-    "mobile_position": "68% 50%",
-    "position": "70% 45%"
+    "mobile_position": "68% top",
+    "position": "70% top"
   },
   "vision": {
-    "file": "vision.png",
+    "file": "vision-integrated-v2.png",
     "label": "The vision",
-    "mobile_position": "65% 45%",
-    "position": "70% 40%"
+    "mobile_position": "65% top",
+    "position": "70% top"
   }
 }

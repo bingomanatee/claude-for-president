@@ -46,15 +46,8 @@
 [data-id='phone-hero'] h1 {
   font-size: clamp(48px, 6vw, 88px);
 }
-[data-id='phone-hero'] .candidate-portrait {
-  flex: 0 0 auto;
-  width: min(32vw, calc((100svh - 320px) * 0.8));
-}
 @media (max-width: 760px) {
   [data-id='phone-hero'] {
     padding-top: 150px;
-  }
-  [data-id='phone-hero'] .candidate-portrait {
-    width: min(100%, 380px);
   }
 }
