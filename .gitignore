@@ -11,3 +11,5 @@ currency/cache/
 src/components/chatbucks/deployment.local.json
 
 .netlify/
+
+.idea/

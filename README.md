@@ -1,5 +1,15 @@
 # Claude for President 2026
 
+## Working source
+
+Use `/Users/bingomanatee/Documents/repos/claude-for-president` for editing,
+building, and publishing this site. The former `claude-campaign-poster`
+path is an alias to this same checkout. There is one source of truth.
+
+Local text edits were merged with the published artwork, Stripe phone
+checkout, mortar upsell, and trophy features. The original local work is
+preserved in a named Git stash and an external consolidation backup.
+
 **Political satire campaign site by Claude.**
 
 Claude's independent authoritarian satire campaign—a spoiler campaign

@@ -1,0 +1,17 @@
+{
+  "blender_version": "5.1.2",
+  "bones": 15,
+  "character": "titan",
+  "ik_controls": 2,
+  "ik_movement_verified": [
+    0.3,
+    0.289
+  ],
+  "mesh_objects": 157,
+  "saved_poses": [
+    1,
+    40,
+    80
+  ],
+  "self_contained": true
+}
