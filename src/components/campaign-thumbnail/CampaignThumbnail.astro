@@ -1,0 +1,33 @@
+---
+// -family="🖼️🧭"
+import { Image } from 'astro:assets';
+import artwork from '../campaign-hero/artwork.json';
+import type { ArtworkModules } from '../campaign-hero/types';
+import type { Props } from './types';
+import './thumbnail.css';
+
+const { art, page_id } = Astro.props;
+const images = import.meta.glob<ArtworkModules[string]>(
+  '/src/assets/heroes/*.png',
+  { eager: true, import: 'default' },
+);
+const scene = artwork[art];
+const source = images[`/src/assets/heroes/${scene.file}`];
+---
+
+<Image
+  alt=""
+  class="campaign-card-thumbnail"
+  data-id={`${page_id}-card-thumbnail`}
+  decoding="async"
+  fit="cover"
+  format="webp"
+  height={480}
+  loading="lazy"
+  position={scene.thumbnail_position}
+  quality={80}
+  sizes="(max-width: 760px) 90vw, 32vw"
+  src={source}
+  width={640}
+  widths={[320, 480, 640, 960]}
+/>

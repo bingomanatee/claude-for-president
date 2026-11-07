@@ -2,11 +2,9 @@
 // -family="🗽"
 import ui_text from './text.json';
 import Base from '../layouts/Base.astro';
+import CampaignThumbnail from '../components/campaign-thumbnail/CampaignThumbnail.astro';
 import CampaignHero from '../components/campaign-hero/CampaignHero.astro';
 import CampaignPoster from '../components/campaign-hero/CampaignPoster.astro';
-import BrickPhone from '../components/BrickPhone.astro';
-import LegoDatacenter from '../components/LegoDatacenter.astro';
-import LunarGolf from '../components/LunarGolf.astro';
 import hero_text from '../components/campaign-hero/text.json';
 import { getCollection } from 'astro:content';
 const pages = (await getCollection('pages')).sort(
@@ -67,21 +65,7 @@ const pages = (await getCollection('pages')).sort(
               <span>0{i + 1}</span>
               <span aria-hidden="true">↗</span>
             </div>
-            {page.id === 'claude-phones' && (
-              <div class="card-illustration">
-                <BrickPhone />
-              </div>
-            )}
-            {page.id === 'greenland-lego-datacenter' && (
-              <div class="card-illustration">
-                <LegoDatacenter />
-              </div>
-            )}
-            {page.id === 'lunar-golf-estates' && (
-              <div class="card-illustration">
-                <LunarGolf />
-              </div>
-            )}
+            <CampaignThumbnail art={page.data.hero_art} page_id={page.id} />
             <h3>{page.data.title}</h3>
             <p>{page.data.description}</p>
             <span class="card-link">{page.data.label} →</span>
