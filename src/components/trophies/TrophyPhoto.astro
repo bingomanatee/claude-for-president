@@ -1,0 +1,47 @@
+---
+// -family="🏆📸"
+import { getImage } from 'astro:assets';
+import bronze from '../../assets/trophies/bronze.png';
+import silver from '../../assets/trophies/silver.png';
+import gold from '../../assets/trophies/gold.png';
+import diamond from '../../assets/trophies/diamond.png';
+import catalog from './catalog.json';
+import text from './text.json';
+import type { TrophyTier } from './types';
+interface Props {
+  tier: TrophyTier;
+  priority?: boolean;
+}
+const { tier, priority = false } = Astro.props;
+const sources = { bronze, silver, gold, diamond };
+const item = catalog[tier];
+const [full, mosaic] = await Promise.all([
+  getImage({ src: sources[tier], width: 1200, format: 'webp' }),
+  getImage({ src: sources[tier], width: 48, format: 'png' }),
+]);
+const alt = text.photo_alt
+  .replace('{name}', item.name)
+  .replace('{metal}', item.metal);
+---
+
+<figure class="trophy-photo" data-id={`trophy-photo-${tier}`}>
+  <div class="trophy-photo-frame">
+    <img
+      src={full.src}
+      width={full.attributes.width}
+      height={full.attributes.height}
+      alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+    />
+    <img
+      class="trophy-photo-mosaic"
+      src={mosaic.src}
+      width={full.attributes.width}
+      height={full.attributes.height}
+      alt=""
+      aria-hidden="true"
+      loading={priority ? 'eager' : 'lazy'}
+    />
+  </div>
+  <figcaption>{text.photo_caption}</figcaption>
+</figure>

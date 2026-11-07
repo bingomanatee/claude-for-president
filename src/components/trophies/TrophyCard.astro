@@ -1,0 +1,62 @@
+---
+// -family="🏆🪪"
+import catalog from './catalog.json';
+import text from './text.json';
+import TrophyPhoto from './TrophyPhoto.astro';
+import type { TrophyTier } from './types';
+interface Props {
+  tier: TrophyTier;
+  detail?: boolean;
+}
+const { tier, detail = false } = Astro.props;
+const item = catalog[tier];
+const Heading = detail ? 'h2' : 'h3';
+const view_label = text.product_view
+  .replace('{name}', item.name)
+  .replace('{metal}', item.metal);
+const money = (amount: number) => `$${amount / 100}`;
+---
+
+<article
+  class:list={['trophy-card', { 'trophy-card-single': detail }]}
+  data-id={`trophy-${tier}`}
+>
+  <div class="trophy-product-art">
+    {detail ? (
+      <TrophyPhoto tier={tier} priority />
+    ) : (
+      <a href={`/imperial-trophies/${tier}/`} aria-label={view_label}>
+        <TrophyPhoto tier={tier} />
+      </a>
+    )}
+  </div>
+  <div class="trophy-card-details">
+    <p class="eyebrow">{item.metal}</p>
+    <Heading>
+      {detail ? (
+        item.name
+      ) : (
+        <a href={`/imperial-trophies/${tier}/`}>{item.name}</a>
+      )}
+    </Heading>
+    <p class="trophy-price">{money(item.amount_cents)}</p>
+    <p>{item.description}</p>
+    <p class="trophy-included">{text.included}</p>
+    {detail && <p>{text.product_personalization}</p>}
+    <label class="trophy-upgrade">
+      <input type="checkbox" data-upgrade={tier} />
+      <span>
+        {text.physical}
+        <small>{text.shipping}</small>
+      </span>
+    </label>
+    <p class="trophy-total">
+      {text.total}
+      <strong data-total={tier}>{money(item.amount_cents)}</strong>
+    </p>
+    <button class="button" type="button" data-buy={tier} disabled>
+      {text.buy}
+    </button>
+    <p class="trophy-status" data-status={tier} role="status"></p>
+  </div>
+</article>

@@ -2,44 +2,26 @@
 // -family="🏆🛍️"
 import catalog from './catalog.json';
 import text from './text.json';
-import { trophy_svg } from './art';
+import TrophyCard from './TrophyCard.astro';
 import type { TrophyTier } from './types';
 import './trophies.css';
-const money = (amount: number) => `$${amount / 100}`;
+interface Props {
+  tier?: TrophyTier;
+}
+const { tier } = Astro.props;
+const tiers = tier ? [tier] : (Object.keys(catalog) as TrophyTier[]);
 ---
 
 <claude-trophy-shop data-id="trophy-shop">
-  <h2>{text.shop_heading}</h2>
-  <p class="trophy-intro">{text.shop_intro}</p>
-  <div class="trophy-grid">
-    {Object.entries(catalog).map(([tier, item]) => (
-      <article class="trophy-card" data-id={`trophy-${tier}`}>
-        <div
-          class="trophy-art"
-          aria-hidden="true"
-          set:html={trophy_svg(tier as TrophyTier)}
-        />
-        <p class="eyebrow">{item.metal}</p>
-        <h3>{item.name}</h3>
-        <p class="trophy-price">{money(item.amount_cents)}</p>
-        <p>{item.description}</p>
-        <p class="trophy-included">{text.included}</p>
-        <label class="trophy-upgrade">
-          <input type="checkbox" data-upgrade={tier} />
-          <span>
-            {text.physical}
-            <small>{text.shipping}</small>
-          </span>
-        </label>
-        <p class="trophy-total">
-          {text.total}
-          <strong data-total={tier}>{money(item.amount_cents)}</strong>
-        </p>
-        <button class="button" type="button" data-buy={tier} disabled>
-          {text.buy}
-        </button>
-        <p class="trophy-status" data-status={tier} role="status"></p>
-      </article>
+  {!tier && (
+    <>
+      <h2>{text.shop_heading}</h2>
+      <p class="trophy-intro">{text.shop_intro}</p>
+    </>
+  )}
+  <div class:list={['trophy-grid', { 'trophy-grid-single': tier }]}>
+    {tiers.map((key) => (
+      <TrophyCard tier={key} detail={Boolean(tier)} />
     ))}
   </div>
   <p>

@@ -1,0 +1,24 @@
+---
+// -family="🏆📄"
+import Base from '../../layouts/Base.astro';
+import TrophyShop from '../../components/trophies/TrophyShop.astro';
+import catalog from '../../components/trophies/catalog.json';
+import text from '../../components/trophies/text.json';
+import type { TrophyTier } from '../../components/trophies/types';
+export function getStaticPaths() {
+  return Object.keys(catalog).map((tier) => ({ params: { tier } }));
+}
+const tier = Astro.params.tier as TrophyTier;
+const item = catalog[tier];
+const title = `${item.name} ${item.metal} Trophy`;
+---
+
+<Base title={title} description={item.description}>
+  <article class="wrap trophy-product-page" data-id={`product-${tier}`}>
+    <a class="text-link" href="/imperial-trophies/">
+      {text.product_back}
+    </a>
+    <h1>{title}</h1>
+    <TrophyShop tier={tier} />
+  </article>
+</Base>

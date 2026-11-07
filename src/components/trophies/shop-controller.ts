@@ -59,7 +59,8 @@ export class TrophyShopController {
     for (const tier of Object.keys(catalog) as TrophyTier[]) {
       const upgrade = this.root.querySelector<HTMLInputElement>(
         `[data-upgrade="${tier}"]`,
-      )!;
+      );
+      if (!upgrade) continue;
       const total =
         catalog[tier].amount_cents +
         (upgrade.checked ? physical_amount_cents : 0);
