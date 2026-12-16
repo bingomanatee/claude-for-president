@@ -172,7 +172,17 @@ The built-in OpenAI image generation tool produced the artwork. The exact
 commissions and placement headings are saved in
 `assets/image-commissions.json`.
 
-## Netlify hosting
+## Vercel hosting
+
+The site is live at <https://claude-for-president.vercel.app>, in the
+Vercel scope `david-edelharts-projects`. Deploy from this checkout with
+`npx vercel build --prod`, then `npx vercel deploy --prebuilt --prod`.
+
+Trophy buy buttons open Stripe Payment Links directly, with no payment
+backend. See `src/components/trophies/help.md`. Physical fulfillment is
+manual from the Stripe Dashboard.
+
+## Netlify hosting (previous)
 
 The static Claude site is deployed separately at
 <https://claude-for-president.netlify.app>. Its Netlify project ID is
@@ -181,11 +191,8 @@ this checkout; `netlify.toml` builds the Astro site and publishes `dist`.
 The ignored `.netlify/state.json` links this checkout to that project.
 
 GPT is <https://claude-gpt-for-president.net> (Netlify project
-`chat-gpt-for-president`). Claude's trophy shop uses its existing payment
-API and Supabase database. No payment or database secrets are needed in
-this static site's environment. The backend's trophy origin setting
-controls Checkout return links and its explicit CORS allowlist supports
-the legacy Sites address. Physical fulfillment remains manual.
+`chat-gpt-for-president`). Its trophy payment API is no longer used by
+this site.
 
 The existing `.openai/hosting.json` is retained for source history and the
 previous Sites deployment; it does not control Netlify hosting.

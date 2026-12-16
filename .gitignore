@@ -13,3 +13,5 @@ src/components/chatbucks/deployment.local.json
 .netlify/
 
 .idea/
+.vercel
+.env*
