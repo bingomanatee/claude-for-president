@@ -9,6 +9,7 @@ import '@fontsource/dm-mono/latin-400.css';
 import '@fontsource/dm-mono/latin-500.css';
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
+import CampaignLinks from '../components/campaign-links/CampaignLinks.astro';
 import type { Props } from './types';
 const {
   immersive = false,
@@ -122,6 +123,7 @@ const path = Astro.url.pathname;
     <main id="main">
       <slot />
     </main>
+    <CampaignLinks />
     <footer class="site-footer">
       <div class="wrap footer-top">
         <a class="footer-motto" href="/">

@@ -1,0 +1,57 @@
+---
+// -family="🤝"
+import { Image } from 'astro:assets';
+import { campaign_links } from './constants';
+import text from './text.json';
+---
+
+<nav
+  class="campaign-links wrap"
+  aria-label={text.label}
+  data-id="campaign-links"
+>
+  {campaign_links.map((link) => (
+    <a href={link.url}>
+      <Image src={link.icon} alt="" width={96} height={96} loading="lazy" />
+      <span>{link.label}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .campaign-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    padding-block: 48px;
+  }
+  a {
+    align-items: center;
+    background: #15130f;
+    border: 1px solid var(--brass);
+    color: var(--paper);
+    display: flex;
+    font-weight: 700;
+    gap: 12px;
+    padding: 10px 20px;
+    text-decoration: none;
+  }
+  a:hover {
+    background: var(--brass);
+    color: var(--ink);
+  }
+  img {
+    border-radius: 50%;
+    height: 48px;
+    object-fit: cover;
+    object-position: center top;
+    width: 48px;
+  }
+  @media (max-width: 480px) {
+    a {
+      max-width: 330px;
+      width: 100%;
+    }
+  }
+</style>
