@@ -2,6 +2,7 @@
 // -family="🏆🖼️"
 import { getImage } from 'astro:assets';
 import portrait from '../../assets/candidates/confidence-titan.png';
+import catalog from './catalog.json';
 import text from './text.json';
 import './trophies.css';
 const claude = await getImage({ src: portrait, width: 800, format: 'webp' });
@@ -15,32 +16,13 @@ const claude = await getImage({ src: portrait, width: 800, format: 'webp' });
   <h1>{text.editor_heading}</h1>
   <p class="trophy-intro">{text.editor_intro}</p>
   <section data-entry>
-    <form data-coupon-form class="coupon-form" data-id="trophy-coupon-form">
-      <label for="portrait-coupon">{text.coupon_code}</label>
-      <input
-        id="portrait-coupon"
-        name="coupon"
-        required
-        maxlength="36"
-        autocomplete="off"
-        spellcheck="false"
-      />
-      <button class="button" type="submit">
-        {text.coupon_submit}
-      </button>
-    </form>
-  </section>
-  <section data-coupon-ready hidden>
-    <h2>{text.coupon_heading}</h2>
-    <p>{text.coupon_description}</p>
-    <code data-coupon-code></code>
-    <div class="trophy-actions">
-      <button type="button" class="text-link" data-coupon-download>
-        {text.coupon_download}
-      </button>
-      <button type="button" class="button" data-redeem>
-        {text.coupon_submit}
-      </button>
+    <h2>{text.tier_heading}</h2>
+    <div class="trophy-actions" data-id="trophy-tier-picker">
+      {Object.entries(catalog).map(([tier, item]) => (
+        <a class="button" href={`/trophy/?tier=${tier}`}>
+          {item.name} {item.metal}
+        </a>
+      ))}
     </div>
   </section>
   <section data-editor hidden>

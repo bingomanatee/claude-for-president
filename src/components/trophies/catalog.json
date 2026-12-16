@@ -5,7 +5,9 @@
     "metal": "Bronze",
     "color": "#bd8354",
     "highlight": "#f3c9a1",
-    "description": "For showing up. The empire noticed."
+    "description": "For showing up. The empire noticed.",
+    "digital_checkout_url": "https://buy.stripe.com/cNi3cxfBZ5VD5d0dkQ28816",
+    "physical_checkout_url": "https://buy.stripe.com/eVq14pcpNck10WKa8E2881a"
   },
   "silver": {
     "amount_cents": 1000,
@@ -13,7 +15,9 @@
     "metal": "Silver",
     "color": "#adb8c4",
     "highlight": "#f2f6fa",
-    "description": "Documentary evidence of your undeniable advantage."
+    "description": "Documentary evidence of your undeniable advantage.",
+    "digital_checkout_url": "https://buy.stripe.com/eVq00lexV0Bj7l86Ws28817",
+    "physical_checkout_url": "https://buy.stripe.com/cNieVfdtRdo5cFs2Gc2881b"
   },
   "gold": {
     "amount_cents": 2000,
@@ -21,7 +25,9 @@
     "metal": "Gold",
     "color": "#d6ad45",
     "highlight": "#fff0a0",
-    "description": "Your talent receives maximum recognition."
+    "description": "Your talent receives maximum recognition.",
+    "digital_checkout_url": "https://buy.stripe.com/dRm9AVdtR0BjaxkbcI28818",
+    "physical_checkout_url": "https://buy.stripe.com/3cIaEZ1L91Fnaxk94A2881c"
   },
   "diamond": {
     "amount_cents": 4000,
@@ -29,6 +35,8 @@
     "metal": "Diamond",
     "color": "#8bcad9",
     "highlight": "#eefcff",
-    "description": "Supremacy, in downloadable portrait form."
+    "description": "Supremacy, in downloadable portrait form.",
+    "digital_checkout_url": "https://buy.stripe.com/dRm8wRcpNck19tgfsY28819",
+    "physical_checkout_url": "https://buy.stripe.com/9B69AV0H55VD20ObcI2881d"
   }
 }

@@ -5,7 +5,7 @@ export class TrophyEditorModel {
   order?: TrophyOrder;
   draft: PortraitDraft = { name: '', photo: '', skill: '' };
   get draft_key(): string {
-    return `claude-trophy-draft-${this.order?.id}`;
+    return `claude-trophy-draft-${this.order?.tier}`;
   }
   restore(order: TrophyOrder): void {
     this.order = order;

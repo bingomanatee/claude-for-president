@@ -1,15 +1,14 @@
 // -family="🏆🎛️"
 import catalog from './catalog.json';
 import text from './text.json';
-import { api_base, maximum_photo_bytes } from './constants';
+import { maximum_photo_bytes } from './constants';
 import { TrophyEditorModel } from './model';
 import { crop_image, render_portrait } from './portrait';
 import { trophy_svg } from './art';
-import type { TrophyOrder } from './types';
+import type { TrophyTier } from './types';
 
 export class TrophyEditorController {
   private readonly model = new TrophyEditorModel();
-  private readonly abort = new AbortController();
   private disposed = false;
   private generation = 0;
   private photo_generation = 0;
@@ -18,36 +17,31 @@ export class TrophyEditorController {
   private photo?: HTMLImageElement;
   private claude?: HTMLImageElement;
   private trophy?: HTMLImageElement;
-  private timer?: ReturnType<typeof setTimeout>;
-  private attempts = 0;
-  private coupon = '';
-  private redeeming = false;
   private readonly status: HTMLElement;
   private readonly canvas: HTMLCanvasElement;
   constructor(private readonly root: HTMLElement) {
     this.status = root.querySelector('[data-editor-status]')!;
     this.canvas = root.querySelector('[data-portrait]')!;
-    root.querySelector('form')!.addEventListener('submit', this.submit_coupon);
     root.addEventListener('click', this.click);
     root.addEventListener('input', this.input);
     root.querySelector('[data-photo]')!.addEventListener('change', this.upload);
-    const id = new URLSearchParams(location.search).get('id') || '';
-    if (id) {
-      root.querySelector<HTMLInputElement>('#portrait-coupon')!.value = id;
-      this.coupon = id;
-      void this.load();
+    const query = new URLSearchParams(location.search);
+    const tier = query.get('tier') || '';
+    if (Object.hasOwn(catalog, tier)) {
+      this.model.restore({
+        physical: query.get('physical') === '1',
+        tier: tier as TrophyTier,
+      });
+      void this.open_editor().catch(() => {
+        if (!this.disposed) this.status.textContent = text.editor_error;
+      });
     }
   }
   dispose(): void {
     this.disposed = true;
     this.generation++;
     this.photo_generation++;
-    this.abort.abort();
-    clearTimeout(this.timer);
     this.stop_camera();
-    this.root
-      .querySelector('form')!
-      .removeEventListener('submit', this.submit_coupon);
     this.root.removeEventListener('click', this.click);
     this.root.removeEventListener('input', this.input);
     this.root
@@ -57,106 +51,15 @@ export class TrophyEditorController {
   private section(selector: string, visible: boolean): void {
     this.root.querySelector<HTMLElement>(selector)!.hidden = !visible;
   }
-  private readonly submit_coupon = (event: SubmitEvent): void => {
-    event.preventDefault();
-    this.coupon = this.root
-      .querySelector<HTMLInputElement>('#portrait-coupon')!
-      .value.trim();
-    this.generation++;
-    this.attempts = 0;
-    clearTimeout(this.timer);
-    this.stop_camera();
-    void this.load();
-  };
-  private async request(path: string, post = false): Promise<unknown> {
-    const response = await fetch(`${api_base}${path}`, {
-      ...(post
-        ? {
-            method: 'POST',
-            body: '{}',
-            headers: { 'Content-Type': 'application/json' },
-          }
-        : {}),
-      signal: this.abort.signal,
-      cache: 'no-store',
-    });
-    if (!response.ok) {
-      console.error({
-        operation: 'trophy_coupon',
-        status: response.status,
-        request_id: response.headers.get('X-Request-ID'),
-      });
-      throw new Error('coupon_unavailable');
-    }
-    return response.json();
-  }
-  private async load(): Promise<void> {
-    const generation = this.generation;
-    const id = this.coupon;
-    if (!/^[a-f0-9-]{36}$/.test(id)) {
-      this.status.textContent = text.coupon_error;
-      return;
-    }
-    this.status.textContent = text.coupon_pending;
-    try {
-      const order = (await this.request(`/orders/${id}`)) as TrophyOrder;
-      if (this.disposed || generation !== this.generation) return;
-      if (!Object.hasOwn(catalog, order.tier)) throw new Error('invalid_tier');
-      if (!order.coupon_ready) {
-        this.status.textContent =
-          order.state === 'checkout' ? text.coupon_pending : text.coupon_error;
-        if (order.state === 'checkout' && this.attempts++ < 12) {
-          this.timer = setTimeout(() => void this.load(), 2500);
-        } else if (order.state === 'checkout') {
-          this.status.textContent = text.coupon_wait;
-        }
-        return;
-      }
-      try {
-        sessionStorage.removeItem(
-          `claude-trophy-checkout-${order.tier}-${order.physical}`,
-        );
-      } catch {}
-      this.model.restore(order);
-      this.section('[data-entry]', false);
-      this.section('[data-coupon-ready]', !order.redeemed);
-      this.section('[data-physical]', order.physical);
-      this.root.querySelector('[data-coupon-code]')!.textContent = id;
-      this.status.textContent = '';
-      if (order.redeemed) await this.open_editor();
-    } catch {
-      if (!this.disposed && generation === this.generation) {
-        this.status.textContent = text.coupon_error;
-      }
-    }
-  }
   private readonly click = (event: Event): void => {
     if (!(event.target instanceof Element)) return;
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.hasAttribute('data-redeem')) void this.redeem();
-    if (button.hasAttribute('data-coupon-download')) this.download_coupon();
     if (button.hasAttribute('data-camera')) void this.start_camera();
     if (button.hasAttribute('data-stop-camera')) this.stop_camera();
     if (button.hasAttribute('data-capture')) void this.capture();
     if (button.hasAttribute('data-download')) void this.download();
   };
-  private async redeem(): Promise<void> {
-    if (!this.model.order || this.redeeming) return;
-    this.redeeming = true;
-    const generation = this.generation;
-    try {
-      await this.request(`/orders/${this.model.order.id}/redeem`, true);
-      if (this.disposed || generation !== this.generation) return;
-      await this.open_editor();
-    } catch {
-      if (!this.disposed && generation === this.generation) {
-        this.status.textContent = text.coupon_error;
-      }
-    } finally {
-      this.redeeming = false;
-    }
-  }
   private async image(source: string): Promise<HTMLImageElement> {
     const image = new Image();
     image.src = source;
@@ -180,7 +83,8 @@ export class TrophyEditorController {
     if (this.disposed || generation !== this.generation) return;
     this.claude = claude;
     this.trophy = trophy;
-    this.section('[data-coupon-ready]', false);
+    this.section('[data-entry]', false);
+    this.section('[data-physical]', order.physical);
     this.section('[data-editor]', true);
     this.status.textContent = '';
     if (this.model.draft.photo) await this.set_photo(this.model.draft.photo);
@@ -330,25 +234,6 @@ export class TrophyEditorController {
     link.download = name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-  private download_coupon(): void {
-    if (!this.model.order) return;
-    this.save_file(
-      new Blob(
-        [
-          text.coupon_document,
-          '\n',
-          this.model.order.id,
-          '\n',
-          `${location.origin}/trophy/?id=${this.model.order.id}`,
-          '\n',
-          text.coupon_instruction,
-          '\n',
-        ],
-        { type: 'text/plain' },
-      ),
-      'claude-trophy-coupon.txt',
-    );
   }
   private async download(): Promise<void> {
     if (!this.photo || !this.model.draft.skill.trim()) {
